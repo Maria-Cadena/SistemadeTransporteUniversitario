@@ -1,0 +1,44 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Rutas.HorariosModel
+@{
+
+    Layout = "_RutasLayout";
+    ViewData["Title"] = "Horarios";
+}
+<div class="card card-rutas">
+  <div class="card-body">
+    <h4 class="mb-3">Horarios y frecuencias</h4>
+    <p class="text-muted">Selecciona una ruta para ver sus horarios programados.</p>
+    <div class="row g-2 mb-3">
+        <div class="col-md-6">
+            <select id="ddlRutaH" class="form-select"></select>
+        </div>
+    </div>
+    <ul id="listaH" class="mb-0"></ul>
+  </div>
+</div>
+
+@section Scripts{
+<script>
+const base=window.API_BASE;
+async function j(u){ const r=await fetch(u); return r.ok? r.json():[]; }
+(async ()=>{
+  const rutas = await j(`${base}/api/Ruta`);
+  const ddl = document.getElementById('ddlRutaH');
+  rutas.forEach(r=>{ const op=document.createElement('option'); op.value=r.id; op.textContent=r.nombre; ddl.appendChild(op); });
+  ddl.addEventListener('change', async ()=>{
+    const [rec, esp] = await Promise.all([
+      j(`${base}/api/HorarioRecurrente`), j(`${base}/api/HorarioEspecial`)
+    ]);
+    const id=+ddl.value, ul=document.getElementById('listaH'); ul.innerHTML='';
+    rec.filter(x=>x.idRuta===id).forEach(h=>{
+      const li=document.createElement('li'); li.textContent=`${h.diasSemana}: ${h.horaSalida}`; ul.appendChild(li);
+    });
+    esp.filter(x=>x.idRuta===id).forEach(h=>{
+      const li=document.createElement('li'); li.textContent=`Especial ${h.fechaEspecial?.substring(0,10)}: ${h.horaSalida} — ${h.descripcion??''}`; ul.appendChild(li);
+    });
+    if(!ul.children.length) ul.innerHTML='<li>No hay horarios para esta ruta.</li>';
+  });
+})();
+</script>
+}

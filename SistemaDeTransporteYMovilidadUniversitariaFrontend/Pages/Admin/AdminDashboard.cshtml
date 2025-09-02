@@ -1,0 +1,202 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.AdminDashboardModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Dashboard Administrativo"; *@
+@*     Layout = "~/Pages/Shared/_AdminLayout"; *@
+@* } *@
+
+@* <div class="min-h-screen bg-gray-50"> *@
+@*     <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 rounded-lg mb-6"> *@
+@*         <div class="flex items-center justify-between"> *@
+@*             <div> *@
+@*                 <h1 class="text-3xl font-bold">Dashboard Administrativo</h1> *@
+@*                 <p class="text-blue-100 mt-2">Visión completa del sistema de transporte universitario</p> *@
+@*             </div> *@
+@*             <div class="text-right"> *@
+@*                 <div class="text-2xl font-bold">@DateTime.Now.ToString("HH:mm")</div> *@
+@*                 <div class="text-blue-200">@DateTime.Now.ToString("dd/MM/yyyy")</div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"> *@
+@*         <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500"> *@
+@*             <div class="flex items-center justify-between"> *@
+@*                 <div> *@
+@*                     <p class="text-gray-600 text-sm">Total Usuarios</p> *@
+@*                     <p class="text-3xl font-bold text-gray-800">@Model.TotalUsuarios</p> *@
+@*                     <p class="text-green-600 text-sm">+@Model.NuevosUsuariosHoy nuevos hoy</p> *@
+@*                 </div> *@
+@*                 <div class="bg-blue-100 p-3 rounded-full"> *@
+@*                     <i class="fas fa-users text-blue-600 text-xl"></i> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+
+@*         <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500"> *@
+@*             <div class="flex items-center justify-between"> *@
+@*                 <div> *@
+@*                     <p class="text-gray-600 text-sm">Viajes Completados</p> *@
+@*                     <p class="text-3xl font-bold text-gray-800">@Model.ViajesCompletados</p> *@
+@*                     <p class="text-green-600 text-sm">@Model.ViajesHoy viajes hoy</p> *@
+@*                 </div> *@
+@*                 <div class="bg-green-100 p-3 rounded-full"> *@
+@*                     <i class="fas fa-route text-green-600 text-xl"></i> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+
+@*         <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-yellow-500"> *@
+@*             <div class="flex items-center justify-between"> *@
+@*                 <div> *@
+@*                     <p class="text-gray-600 text-sm">Vehículos Activos</p> *@
+@*                     <p class="text-3xl font-bold text-gray-800">@Model.VehiculosActivos</p> *@
+@*                     <p class="text-gray-600 text-sm">de @Model.TotalVehiculos total</p> *@
+@*                 </div> *@
+@*                 <div class="bg-yellow-100 p-3 rounded-full"> *@
+@*                     <i class="fas fa-bus text-yellow-600 text-xl"></i> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+
+@*         <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500"> *@
+@*             <div class="flex items-center justify-between"> *@
+@*                 <div> *@
+@*                     <p class="text-gray-600 text-sm">Ingresos del Mes</p> *@
+@*                     <p class="text-3xl font-bold text-gray-800">$@Model.IngresosMes.ToString("N0")</p> *@
+@*                     <p class="text-green-600 text-sm">+@Model.PorcentajeCrecimiento% vs mes anterior</p> *@
+@*                 </div> *@
+@*                 <div class="bg-red-100 p-3 rounded-full"> *@
+@*                     <i class="fas fa-dollar-sign text-red-600 text-xl"></i> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8"> *@
+@*         Viajes por Día Chart *@
+@*         <div class="bg-white rounded-lg shadow-md p-6"> *@
+@*             <h3 class="text-lg font-semibold text-gray-800 mb-4">Viajes por Día (Última Semana)</h3> *@
+@*             <canvas id="viajesChart" width="400" height="200"></canvas> *@
+@*         </div> *@
+
+@*         Estado de Flota *@
+@*         <div class="bg-white rounded-lg shadow-md p-6"> *@
+@*             <h3 class="text-lg font-semibold text-gray-800 mb-4">Estado de la Flota</h3> *@
+@*             <div class="space-y-4"> *@
+@*                 <div class="flex items-center justify-between"> *@
+@*                     <span class="text-gray-600">Vehículos Operativos</span> *@
+@*                     <div class="flex items-center"> *@
+@*                         <div class="w-32 bg-gray-200 rounded-full h-2 mr-3"> *@
+@*                             <div class="bg-green-500 h-2 rounded-full" style="width: @(Model.VehiculosOperativos * 100 / Model.TotalVehiculos)%"></div> *@
+@*                         </div> *@
+@*                         <span class="text-sm font-medium">@Model.VehiculosOperativos</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="flex items-center justify-between"> *@
+@*                     <span class="text-gray-600">En Mantenimiento</span> *@
+@*                     <div class="flex items-center"> *@
+@*                         <div class="w-32 bg-gray-200 rounded-full h-2 mr-3"> *@
+@*                             <div class="bg-yellow-500 h-2 rounded-full" style="width: @(Model.VehiculosMantenimiento * 100 / Model.TotalVehiculos)%"></div> *@
+@*                         </div> *@
+@*                         <span class="text-sm font-medium">@Model.VehiculosMantenimiento</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="flex items-center justify-between"> *@
+@*                     <span class="text-gray-600">Fuera de Servicio</span> *@
+@*                     <div class="flex items-center"> *@
+@*                         <div class="w-32 bg-gray-200 rounded-full h-2 mr-3"> *@
+@*                             <div class="bg-red-500 h-2 rounded-full" style="width: @(Model.VehiculosFueraServicio * 100 / Model.TotalVehiculos)%"></div> *@
+@*                         </div> *@
+@*                         <span class="text-sm font-medium">@Model.VehiculosFueraServicio</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8"> *@
+@*         Actividad Reciente *@
+@*         <div class="bg-white rounded-lg shadow-md p-6"> *@
+@*             <h3 class="text-lg font-semibold text-gray-800 mb-4">Actividad Reciente</h3> *@
+@*             <div class="space-y-4"> *@
+@*                 @foreach (var actividad in Model.ActividadReciente) *@
+@*                 { *@
+@*                     <div class="flex items-start space-x-3"> *@
+@*                         <div class="flex-shrink-0"> *@
+@*                             <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"> *@
+@*                                 <i class="fas fa-@actividad.Icono text-blue-600 text-xs"></i> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                         <div class="flex-1"> *@
+@*                             <p class="text-sm text-gray-800">@actividad.Descripcion</p> *@
+@*                             <p class="text-xs text-gray-500">@actividad.Fecha.ToString("HH:mm - dd/MM/yyyy")</p> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 } *@
+@*             </div> *@
+@*         </div> *@
+
+
+@*     <div class="bg-white rounded-lg shadow-md p-6"> *@
+@*         <h3 class="text-lg font-semibold text-gray-800 mb-4">Acciones Rápidas</h3> *@
+@*         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"> *@
+@*             <a href="/Admin/Users" class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"> *@
+@*                 <i class="fas fa-users text-blue-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Usuarios</span> *@
+@*             </a> *@
+@*             <a href="/Admin/Fleet" class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors"> *@
+@*                 <i class="fas fa-bus text-green-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Flota</span> *@
+@*             </a> *@
+@*             <a href="/Admin/Routes" class="flex flex-col items-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors"> *@
+@*                 <i class="fas fa-route text-yellow-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Rutas</span> *@
+@*             </a> *@
+@*             <a href="/Admin/Reports" class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors"> *@
+@*                 <i class="fas fa-chart-bar text-purple-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Reportes</span> *@
+@*             </a> *@
+@*             <a href="/Admin/Announcements" class="flex flex-col items-center p-4 bg-red-50 rounded-lg hover:bg-red-100 transition-colors"> *@
+@*                 <i class="fas fa-bullhorn text-red-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Anuncios</span> *@
+@*             </a> *@
+@*             <a href="/Admin/Settings" class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"> *@
+@*                 <i class="fas fa-cog text-gray-600 text-2xl mb-2"></i> *@
+@*                 <span class="text-sm font-medium text-gray-800">Configuración</span> *@
+@*             </a> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+@* <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> *@
+@* <script> *@
+@*     // Gráfico de viajes por día *@
+@*     const ctx = document.getElementById('viajesChart').getContext('2d'); *@
+@*     const viajesChart = new Chart(ctx, { *@
+@*         type: 'line', *@
+@*         data: { *@
+@*             labels: @Html.Raw(Json.Serialize(Model.DiasGrafico)), *@
+@*             datasets: [{ *@
+@*                 label: 'Viajes Completados', *@
+@*                 data: @Html.Raw(Json.Serialize(Model.ViajesGrafico)), *@
+@*                 borderColor: '#0B8AD9', *@
+@*                 backgroundColor: 'rgba(11, 138, 217, 0.1)', *@
+@*                 tension: 0.4 *@
+@*             }] *@
+@*         }, *@
+@*         options: { *@
+@*             responsive: true, *@
+@*             plugins: { *@
+@*                 legend: { *@
+@*                     display: false *@
+@*                 } *@
+@*             }, *@
+@*             scales: { *@
+@*                 y: { *@
+@*                     beginAtZero: true *@
+@*                 } *@
+@*             } *@
+@*         } *@
+@*     }); *@
+@* </script> *@

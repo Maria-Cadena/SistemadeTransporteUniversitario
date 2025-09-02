@@ -1,0 +1,217 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = SistemaDeTransporteYMovilidadUniversitariaFrontend
+build_property.RootNamespace = SistemaDeTransporteYMovilidadUniversitariaFrontend
+build_property.ProjectDir = D:\PROGRAMACION WEB 2\app\Proyecto\1\SistemaDeTransporteYMovilidadUniversitariaFrontend\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\PROGRAMACION WEB 2\app\Proyecto\1\SistemaDeTransporteYMovilidadUniversitariaFrontend
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Account/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/AdminDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQWRtaW5EYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/Drivers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRHJpdmVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/FinancialMonitoring.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRmluYW5jaWFsTW9uaXRvcmluZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/Fleet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRmxlZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/PlatformMonitoring.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhdGZvcm1Nb25pdG9yaW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/Reports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVwb3J0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/RolesPermissions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUm9sZXNQZXJtaXNzaW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/Routes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUm91dGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/SystemConfiguration.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3lzdGVtQ29uZmlndXJhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Admin/UserManagement.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlck1hbmFnZW1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Dashboard/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXFByb2ZpbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Dashboard/TravelHistory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXFRyYXZlbEhpc3RvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Public/Ruta.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHVibGljXFJ1dGEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Public/Services.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHVibGljXFNlcnZpY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Rutas/Horarios.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUnV0YXNcSG9yYXJpb3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Rutas/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUnV0YXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Rutas/Tarifas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUnV0YXNcVGFyaWZhcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_AuthLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9BdXRoTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_DriverLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Ecml2ZXJMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_FleetManagerLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9GbGVldE1hbmFnZXJMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_RutasLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9SdXRhc0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_SuperAdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9TdXBlckFkbWluTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_UserLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Vc2VyTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/SuperAdmin/GlobalReports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3VwZXJBZG1pblxHbG9iYWxSZXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/AccountSettings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxBY2NvdW50U2V0dGluZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/LiveMap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxMaXZlTWFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxOb3RpZmljYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/PaymentMethods.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxQYXltZW50TWV0aG9kcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/ReportProblem.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxSZXBvcnRQcm9ibGVtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/Reservations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxSZXNlcnZhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/RouteDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxSb3V0ZURldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/SearchRoutes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxTZWFyY2hSb3V0ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/User/TripHistory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxUcmlwSGlzdG9yeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROGRAMACION WEB 2/app/Proyecto/1/SistemaDeTransporteYMovilidadUniversitariaFrontend/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-e0ptbixfwv

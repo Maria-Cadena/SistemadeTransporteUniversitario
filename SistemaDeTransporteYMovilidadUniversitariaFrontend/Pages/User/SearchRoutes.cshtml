@@ -1,0 +1,272 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.SearchRoutesModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Búsqueda de Rutas"; *@
+@*     Layout = "~/Pages/Shared/_UserLayout.cshtml"; *@
+@* } *@
+
+@* <div class="container-fluid px-4"> *@
+@*      Header Section  *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="d-flex justify-content-between align-items-center"> *@
+@*                 <div> *@
+@*                     <h2 class="text-primary fw-bold mb-1">🔍 Búsqueda de Rutas</h2> *@
+@*                     <p class="text-muted mb-0">Encuentra la mejor ruta para tu destino</p> *@
+@*                 </div> *@
+@*                 <div class="d-flex gap-2"> *@
+@*                     <button class="btn btn-outline-primary" onclick="toggleFilters()"> *@
+@*                         <i class="fas fa-filter"></i> Filtros *@
+@*                     </button> *@
+@*                     <button class="btn btn-primary" onclick="getCurrentLocation()"> *@
+@*                         <i class="fas fa-location-arrow"></i> Mi Ubicación *@
+@*                     </button> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*      Search Form  *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card shadow-sm border-0"> *@
+@*                 <div class="card-body p-4"> *@
+@*                     <form method="get" class="row g-3"> *@
+@*                         <div class="col-md-5"> *@
+@*                             <label class="form-label fw-semibold">Desde</label> *@
+@*                             <div class="input-group"> *@
+@*                                 <span class="input-group-text bg-light border-end-0"> *@
+@*                                     <i class="fas fa-map-marker-alt text-success"></i> *@
+@*                                 </span> *@
+@*                                 <input type="text" class="form-control border-start-0"  *@
+@*                                        name="origen" value="@Model.Origen"  *@
+@*                                        placeholder="Punto de origen" autocomplete="off"> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                         <div class="col-md-5"> *@
+@*                             <label class="form-label fw-semibold">Hasta</label> *@
+@*                             <div class="input-group"> *@
+@*                                 <span class="input-group-text bg-light border-end-0"> *@
+@*                                     <i class="fas fa-map-marker-alt text-danger"></i> *@
+@*                                 </span> *@
+@*                                 <input type="text" class="form-control border-start-0"  *@
+@*                                        name="destino" value="@Model.Destino"  *@
+@*                                        placeholder="Punto de destino" autocomplete="off"> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                         <div class="col-md-2"> *@
+@*                             <label class="form-label fw-semibold">&nbsp;</label> *@
+@*                             <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center"> *@
+@*                                 <i class="fas fa-search me-2"></i> Buscar *@
+@*                             </button> *@
+@*                         </div> *@
+@*                     </form> *@
+
+@*                      Advanced Filters (Collapsible)  *@
+@*                     <div class="collapse mt-3" id="advancedFilters"> *@
+@*                         <hr> *@
+@*                         <div class="row g-3"> *@
+@*                             <div class="col-md-3"> *@
+@*                                 <label class="form-label">Hora de Salida</label> *@
+@*                                 <input type="time" class="form-control" name="horaSalida"> *@
+@*                             </div> *@
+@*                             <div class="col-md-3"> *@
+@*                                 <label class="form-label">Día</label> *@
+@*                                 <select class="form-select" name="dia"> *@
+@*                                     <option value="">Cualquier día</option> *@
+@*                                     <option value="lunes">Lunes</option> *@
+@*                                     <option value="martes">Martes</option> *@
+@*                                     <option value="miercoles">Miércoles</option> *@
+@*                                     <option value="jueves">Jueves</option> *@
+@*                                     <option value="viernes">Viernes</option> *@
+@*                                     <option value="sabado">Sábado</option> *@
+@*                                     <option value="domingo">Domingo</option> *@
+@*                                 </select> *@
+@*                             </div> *@
+@*                             <div class="col-md-3"> *@
+@*                                 <label class="form-label">Tarifa Máxima</label> *@
+@*                                 <select class="form-select" name="tarifaMaxima"> *@
+@*                                     <option value="">Sin límite</option> *@
+@*                                     <option value="5">Hasta $5</option> *@
+@*                                     <option value="10">Hasta $10</option> *@
+@*                                     <option value="15">Hasta $15</option> *@
+@*                                 </select> *@
+@*                             </div> *@
+@*                             <div class="col-md-3"> *@
+@*                                 <label class="form-label">Accesibilidad</label> *@
+@*                                 <div class="form-check mt-2"> *@
+@*                                     <input class="form-check-input" type="checkbox" name="accesible" id="accesible"> *@
+@*                                     <label class="form-check-label" for="accesible"> *@
+@*                                         Solo rutas accesibles *@
+@*                                     </label> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*      Results Section  *@
+@*     @if (Model.Rutas?.Any() == true) *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 <div class="d-flex justify-content-between align-items-center mb-3"> *@
+@*                     <h5 class="mb-0">Resultados encontrados (@Model.Rutas.Count rutas)</h5> *@
+@*                     <div class="btn-group" role="group"> *@
+@*                         <input type="radio" class="btn-check" name="sortBy" id="sortTime" checked> *@
+@*                         <label class="btn btn-outline-secondary btn-sm" for="sortTime">Por tiempo</label> *@
+@*                         <input type="radio" class="btn-check" name="sortBy" id="sortPrice"> *@
+@*                         <label class="btn btn-outline-secondary btn-sm" for="sortPrice">Por precio</label> *@
+@*                     </div> *@
+@*                 </div> *@
+
+@*                 @foreach (var ruta in Model.Rutas) *@
+@*                 { *@
+@*                     <div class="card mb-3 shadow-sm border-0 route-card"> *@
+@*                         <div class="card-body p-4"> *@
+@*                             <div class="row align-items-center"> *@
+@*                                 <div class="col-md-8"> *@
+@*                                     <div class="d-flex align-items-center mb-2"> *@
+@*                                         <span class="badge bg-primary me-2">@ruta.Id</span> *@
+@*                                         <h6 class="mb-0 fw-bold">@ruta.Nombre</h6> *@
+@*                                         @if (ruta.EsAccesible) *@
+@*                                         { *@
+@*                                             <span class="badge bg-success ms-2"> *@
+@*                                                 <i class="fas fa-wheelchair"></i> Accesible *@
+@*                                             </span> *@
+@*                                         } *@
+@*                                     </div> *@
+@*                                     <p class="text-muted mb-2">@ruta.Descripcion</p> *@
+@*                                     <div class="d-flex align-items-center text-sm"> *@
+@*                                         <i class="fas fa-clock text-primary me-1"></i> *@
+@*                                         <span class="me-3">Duración: @ruta.DuracionEstimada min</span> *@
+@*                                         <i class="fas fa-map-marker-alt text-success me-1"></i> *@
+@*                                         <span>@ruta.TotalParadas paradas</span> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                                 <div class="col-md-4 text-md-end"> *@
+@*                                     <div class="mb-2"> *@
+@*                                         <span class="h5 text-primary fw-bold">$@ruta.TarifaBase</span> *@
+@*                                         <small class="text-muted">/viaje</small> *@
+@*                                     </div> *@
+@*                                     <div class="d-flex gap-2 justify-content-md-end"> *@
+@*                                         <a href="/User/RouteDetails/@ruta.Id" class="btn btn-outline-primary btn-sm"> *@
+@*                                             <i class="fas fa-info-circle"></i> Detalles *@
+@*                                         </a> *@
+@*                                         <button class="btn btn-primary btn-sm" onclick="reserveRoute(@ruta.Id)"> *@
+@*                                             <i class="fas fa-ticket-alt"></i> Reservar *@
+@*                                         </button> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 } *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@*     else if (!string.IsNullOrEmpty(Model.Origen) || !string.IsNullOrEmpty(Model.Destino)) *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 <div class="card border-0 bg-light"> *@
+@*                     <div class="card-body text-center py-5"> *@
+@*                         <i class="fas fa-search fa-3x text-muted mb-3"></i> *@
+@*                         <h5>No se encontraron rutas</h5> *@
+@*                         <p class="text-muted">Intenta con diferentes puntos de origen y destino</p> *@
+@*                         <button class="btn btn-primary" onclick="clearSearch()"> *@
+@*                             <i class="fas fa-redo"></i> Nueva búsqueda *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 <h5 class="mb-3">🔥 Rutas Populares</h5> *@
+@*                 <div class="row"> *@
+@*                     @if (Model.RutasPopulares?.Any() == true) *@
+@*                     { *@
+@*                         @foreach (var ruta in Model.RutasPopulares.Take(6)) *@
+@*                         { *@
+@*                             <div class="col-md-6 col-lg-4 mb-3"> *@
+@*                                 <div class="card h-100 shadow-sm border-0 popular-route-card"> *@
+@*                                     <div class="card-body"> *@
+@*                                         <div class="d-flex justify-content-between align-items-start mb-2"> *@
+@*                                             <span class="badge bg-primary">@ruta.Codigo</span> *@
+@*                                             <small class="text-muted"> *@
+@*                                                 <i class="fas fa-users"></i> @ruta.TotalViajes viajes *@
+@*                                             </small> *@
+@*                                         </div> *@
+@*                                         <h6 class="card-title">@ruta.Nombre</h6> *@
+@*                                         <p class="card-text text-muted small">@ruta.Descripcion</p> *@
+@*                                         <div class="d-flex justify-content-between align-items-center"> *@
+@*                                             <span class="text-primary fw-bold">$@ruta.TarifaBase</span> *@
+@*                                             <a href="/User/RouteDetails/@ruta.Id" class="btn btn-sm btn-outline-primary"> *@
+@*                                                 Ver detalles *@
+@*                                             </a> *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         } *@
+@*                     } *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@* </div> *@
+
+@* <script> *@
+@* function toggleFilters() { *@
+@*     const filters = document.getElementById('advancedFilters'); *@
+@*     const bsCollapse = new bootstrap.Collapse(filters); *@
+@*     bsCollapse.toggle(); *@
+@* } *@
+
+@* function getCurrentLocation() { *@
+@*     if (navigator.geolocation) { *@
+@*         navigator.geolocation.getCurrentPosition(function(position) { *@
+@*             // Aquí implementarías la lógica para obtener la dirección basada en las coordenadas *@
+@*             console.log("[v0] Location obtained:", position.coords.latitude, position.coords.longitude); *@
+@*         }); *@
+@*     } *@
+@* } *@
+
+@* function clearSearch() { *@
+@*     document.querySelector('input[name="origen"]').value = ''; *@
+@*     document.querySelector('input[name="destino"]').value = ''; *@
+@* } *@
+
+@* function reserveRoute(rutaId) { *@
+@*     window.location.href = `/User/Reservations?rutaId=${rutaId}`; *@
+@* } *@
+@* </script> *@
+
+@* <style> *@
+@* .route-card:hover { *@
+@*     transform: translateY(-2px); *@
+@*     transition: transform 0.2s ease; *@
+@* } *@
+
+@* .popular-route-card:hover { *@
+@*     transform: translateY(-2px); *@
+@*     transition: transform 0.2s ease; *@
+@*     box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important; *@
+@* } *@
+
+@* .input-group-text { *@
+@*     background-color: #f8f9fa; *@
+@* } *@
+
+@* .form-control:focus { *@
+@*     border-color: #0B8AD9; *@
+@*     box-shadow: 0 0 0 0.2rem rgba(11, 138, 217, 0.25); *@
+@* } *@
+@* </style> *@

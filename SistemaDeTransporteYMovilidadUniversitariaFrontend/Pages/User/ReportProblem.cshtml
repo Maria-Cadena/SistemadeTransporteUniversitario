@@ -1,0 +1,232 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.ReportProblemModel
+@{
+    ViewData["Title"] = "Reportar Problema";
+    Layout = "~/Pages/Shared/_UserLayout.cshtml";
+}
+
+<div class="container-fluid">
+     Header Section 
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Reportar Problema</h1>
+            <p class="text-muted">Ayúdanos a mejorar reportando cualquier inconveniente</p>
+        </div>
+    </div>
+
+    <div class="row">
+         Report Form 
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header" style="background-color: #0B8AD9; color: white;">
+                    <h6 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Nuevo Reporte</h6>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="CreateReport" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Categoría del Problema *</label>
+                                    <select class="form-select" asp-for="Reporte.Categoria" required>
+                                        <option value="">Seleccionar categoría...</option>
+                                        <option value="Vehiculo">Problema con Vehículo</option>
+                                        <option value="Conductor">Problema con Conductor</option>
+                                        <option value="Ruta">Problema con Ruta</option>
+                                        <option value="Aplicacion">Problema con Aplicación</option>
+                                        <option value="Pago">Problema de Pago</option>
+                                        <option value="Seguridad">Problema de Seguridad</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Prioridad *</label>
+                                    <select class="form-select" asp-for="Reporte.Prioridad" required>
+                                        <option value="">Seleccionar prioridad...</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                        <option value="Urgente">Urgente</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Ruta Relacionada</label>
+                                    <select class="form-select" asp-for="Reporte.RutaId">
+                                        <option value="">No aplica</option>
+                                        @foreach (var ruta in Model.Rutas)
+                                        {
+                                            <option value="@ruta.Id">@ruta.Nombre</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Vehículo (Placa)</label>
+                                    <input type="text" class="form-control" asp-for="Reporte.PlacaVehiculo" placeholder="Ej: ABC-123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Asunto *</label>
+                            <input type="text" class="form-control" asp-for="Reporte.Asunto" placeholder="Describe brevemente el problema" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Descripción Detallada *</label>
+                            <textarea class="form-control" asp-for="Reporte.Descripcion" rows="5" placeholder="Describe el problema con el mayor detalle posible..." required></textarea>
+                            <small class="form-text text-muted">Incluye fecha, hora, ubicación y cualquier detalle relevante.</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Fecha del Incidente</label>
+                                    <input type="datetime-local" class="form-control" asp-for="Reporte.FechaIncidente">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Ubicación</label>
+                                    <input type="text" class="form-control" asp-for="Reporte.Ubicacion" placeholder="Ej: Parada Central, Facultad de Ingeniería">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Adjuntar Archivos</label>
+                            <input type="file" class="form-control" multiple accept="image/*,.pdf,.doc,.docx">
+                            <small class="form-text text-muted">Puedes adjuntar fotos, documentos o videos (máximo 10MB por archivo).</small>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" required>
+                            <label class="form-check-label">
+                                Confirmo que la información proporcionada es veraz y autorizo su uso para investigación del incidente.
+                            </label>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Enviar Reporte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+         Sidebar 
+        <div class="col-lg-4">
+             Quick Tips 
+            <div class="card shadow-sm mb-4">
+                <div class="card-header" style="background-color: #3FA63C; color: white;">
+                    <h6 class="mb-0"><i class="fas fa-lightbulb"></i> Consejos para Reportar</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <small>Sé específico con fechas y horarios</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <small>Incluye números de placa si es posible</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <small>Adjunta fotos como evidencia</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <small>Describe el impacto del problema</small>
+                        </li>
+                        <li>
+                            <i class="fas fa-check text-success"></i>
+                            <small>Mantén un tono respetuoso</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+             Emergency Contacts 
+            <div class="card shadow-sm mb-4">
+                <div class="card-header" style="background-color: #D91E2E; color: white;">
+                    <h6 class="mb-0"><i class="fas fa-phone"></i> Contactos de Emergencia</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Emergencias:</strong><br>
+                        <a href="tel:123" class="text-decoration-none">123 (Policía)</a><br>
+                        <a href="tel:125" class="text-decoration-none">125 (Bomberos)</a><br>
+                        <a href="tel:132" class="text-decoration-none">132 (Cruz Roja)</a>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Seguridad Universitaria:</strong><br>
+                        <a href="tel:6011234567" class="text-decoration-none">(601) 123-4567</a>
+                    </div>
+                    <div>
+                        <strong>Soporte Técnico 24/7:</strong><br>
+                        <a href="tel:6017654321" class="text-decoration-none">(601) 765-4321</a>
+                    </div>
+                </div>
+            </div>
+
+             Recent Reports 
+            <div class="card shadow-sm">
+                <div class="card-header" style="background-color: #027333; color: white;">
+                    <h6 class="mb-0"><i class="fas fa-history"></i> Mis Reportes Recientes</h6>
+                </div>
+                <div class="card-body">
+                    @if (Model.ReportesRecientes.Any())
+                    {
+                        @foreach (var reporte in Model.ReportesRecientes)
+                        {
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <small class="fw-bold">@reporte.Asunto</small><br>
+                                        <small class="text-muted">@reporte.FechaCreacion.ToString("dd/MM/yyyy")</small>
+                                    </div>
+                                    <span class="badge @GetStatusBadgeClass(reporte.Estado)">@reporte.Estado</span>
+                                </div>
+                                @if (reporte != Model.ReportesRecientes.Last())
+                                {
+                                    <hr class="my-2">
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No tienes reportes recientes.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetStatusBadgeClass(string estado)
+    {
+        return estado switch
+        {
+            "Pendiente" => "bg-warning",
+            "En Proceso" => "bg-info",
+            "Resuelto" => "bg-success",
+            "Cerrado" => "bg-secondary",
+            _ => "bg-secondary"
+        };
+    }
+}

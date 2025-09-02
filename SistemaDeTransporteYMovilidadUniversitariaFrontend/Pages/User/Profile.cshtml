@@ -1,0 +1,241 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.ProfileModel
+@{
+    ViewData["Title"] = "Mi Perfil";
+    Layout = "~/Pages/Shared/_UserLayout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    Header Section
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="text-primary fw-bold mb-1">👤 Mi Perfil</h2>
+                    <p class="text-muted mb-0">Gestiona tu información personal</p>
+                </div>
+                <button class="btn btn-primary" onclick="enableEdit()">
+                    <i class="fas fa-edit"></i> Editar Perfil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        Profile Card
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <div class="position-relative d-inline-block mb-3">
+                        <img src="/placeholder.svg?height=120&width=120"
+                             class="rounded-circle border border-3 border-primary"
+                             alt="Foto de perfil" style="width: 120px; height: 120px; object-fit: cover;">
+                        <button class="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0"
+                                style="width: 35px; height: 35px;" onclick="changeProfilePicture()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h5 class="fw-bold mb-1">@Model.Usuario?.Persona.NombreCompleto</h5>
+                    <p class="text-muted mb-3">@Model.Usuario?.Email</p>
+
+                    User Stats
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="border-end">
+                                <h6 class="text-primary fw-bold mb-0">@Model.TotalViajes</h6>
+                                <small class="text-muted">Viajes</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border-end">
+                                <h6 class="text-success fw-bold mb-0">@Model.PuntosAcumulados</h6>
+                                <small class="text-muted">Puntos</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <h6 class="text-warning fw-bold mb-0">@Model.CalificacionPromedio.ToString("F1")</h6>
+                            <small class="text-muted">Rating</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        Profile Information
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="fas fa-user text-primary me-2"></i>
+                        Información Personal
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" id="profileForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nombre Completo</label>
+                                <input type="text" class="form-control" name="nombreCompleto"
+                                       value="@Model.Usuario?.Persona.NombreCompleto" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="email" class="form-control" name="email"
+                                       value="@Model.Usuario?.Email" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Teléfono</label>
+                                <input type="tel" class="form-control" name="telefono"
+                                       value="@Model.Usuario?.Telefono" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de Nacimiento</label>
+                                <input type="date" class="form-control" name="fechaNacimiento"
+                                       value="@Model.Usuario?.Persona.FechaNacimiento?.ToString("yyyy-MM-dd")" readonly>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Dirección</label>
+                                <textarea class="form-control" name="direccion" rows="2" readonly>@Model.Usuario?.Persona.Direccion</textarea>
+                            </div>
+                        </div>
+                        <div class="mt-3 d-none" id="editButtons">
+                            <button type="submit" class="btn btn-primary me-2">
+                                <i class="fas fa-save"></i> Guardar Cambios
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="cancelEdit()">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="fas fa-shield-alt text-warning me-2"></i>
+                        Seguridad de la Cuenta
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                                <div>
+                                    <h6 class="mb-1">Contraseña</h6>
+                                    <small class="text-muted">Última actualización: hace 30 días</small>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm" onclick="changePassword()">
+                                    <i class="fas fa-key"></i> Cambiar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                                <div>
+                                    <h6 class="mb-1">Autenticación 2FA</h6>
+                                    <small class="text-muted">@(Model.Usuario?.EsActivo == true ? "Activada" : "Desactivada")</small>
+                                </div>
+                                <button class="btn btn-outline-success btn-sm" onclick="toggle2FA()">
+                                    <i class="fas fa-mobile-alt"></i> @(Model.Usuario?.EsActivo == true ? "Desactivar" : "Activar")
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+ Change Password Modal
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambiar Contraseña</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña Actual</label>
+                        <input type="password" class="form-control" name="currentPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nueva Contraseña</label>
+                        <input type="password" class="form-control" name="newPassword" required>
+                        <div class="form-text">Mínimo 8 caracteres, incluye mayúsculas, minúsculas y números</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirmar Nueva Contraseña</label>
+                        <input type="password" class="form-control" name="confirmPassword" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="submitPasswordChange()">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function enableEdit() {
+        document.querySelectorAll('#profileForm input, #profileForm textarea').forEach(input => {
+            input.removeAttribute('readonly');
+            input.classList.add('border-primary');
+        });
+        document.getElementById('editButtons').classList.remove('d-none');
+        document.querySelector('button[onclick="enableEdit()"]').classList.add('d-none');
+    }
+
+    function cancelEdit() {
+        document.querySelectorAll('#profileForm input, #profileForm textarea').forEach(input => {
+            input.setAttribute('readonly', true);
+            input.classList.remove('border-primary');
+        });
+        document.getElementById('editButtons').classList.add('d-none');
+        document.querySelector('button[onclick="enableEdit()"]').classList.remove('d-none');
+    }
+
+    function changeProfilePicture() {
+        // Implementar cambio de foto de perfil
+        console.log("[v0] Changing profile picture");
+    }
+
+    function changePassword() {
+        const modal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+        modal.show();
+    }
+
+    function submitPasswordChange() {
+        // Implementar cambio de contraseña
+        console.log("[v0] Submitting password change");
+    }
+
+    function toggle2FA() {
+        // Implementar toggle de 2FA
+        console.log("[v0] Toggling 2FA");
+    }
+</script>
+
+<style>
+    .card:hover {
+        transform: translateY(-2px);
+        transition: transform 0.2s ease;
+    }
+
+    .border-end {
+        border-right: 1px solid #dee2e6 !important;
+    }
+
+    .form-control:focus {
+        border-color: #0B8AD9;
+        box-shadow: 0 0 0 0.2rem rgba(11, 138, 217, 0.25);
+    }
+</style>

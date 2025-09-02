@@ -1,0 +1,137 @@
+﻿
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, var(--primary-color) 0%, var(--tertiary-color) 100%);
+    color: white;
+    min-height: 100vh; /* Asegura que ocupe al menos el 80% de la altura de la ventana */
+    margin-top: 80px;
+    position: relative; /* Esencial para posicionar la imagen */
+    overflow: hidden; /* Oculta cualquier parte de la imagen que se salga */
+}
+
+.hero-content {
+    padding: 4rem 2rem;
+    z-index: 10; /* Asegura que el contenido esté sobre la imagen */
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 50%; /* O el ancho que desees para la imagen */
+    background-image: url('/images/image2.png'); /* Reemplaza con la URL de tu imagen */
+    background-size: cover;
+    background-position: center;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 100%);
+    mask-repeat: no-repeat;
+    opacity: 0.3; /* Ajusta la transparencia aquí (0.0 a 1.0) */
+    z-index: 1; /* Coloca la imagen detrás del texto */
+}
+
+/* Opcional: Para el tamaño del contenedor, usa `container-fluid` si lo deseas más ancho */
+.container-fluid {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.btn-primary-custom {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary-custom:hover {
+        background-color: var(--tertiary-color);
+        border-color: var(--tertiary-color);
+        transform: translateY(-2px);
+    }
+
+.btn-secondary-custom {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-secondary-custom:hover {
+        background-color: white;
+        color: var(--primary-color);
+    }
+.features {
+    background-color: #f0f0f0;
+    padding: 5%;
+    border-radius: 5%;
+    margin-bottom: 5&;
+}
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin: 1rem 0;
+    transition: transform 0.3s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.map-container {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.route-preview {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 0.9rem;
+}
+
+.stats-section {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 3rem 0;
+}
+
+.stat-item {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    display: block;
+}

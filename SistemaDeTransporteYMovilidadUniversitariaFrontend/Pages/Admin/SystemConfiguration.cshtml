@@ -1,0 +1,271 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.SystemConfigurationModel
+@{
+    ViewData["Title"] = "Configuración del Sistema";
+    Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    Header Section
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Configuración del Sistema</h1>
+            <p class="text-muted">Administra la configuración global del sistema de transporte</p>
+        </div>
+        <button class="btn btn-success" onclick="saveAllSettings()">
+            <i class="fas fa-save"></i> Guardar Cambios
+        </button>
+    </div>
+
+    Configuration Tabs
+    <div class="card shadow">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs" id="configTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">
+                        <i class="fas fa-cog"></i> General
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="transport-tab" data-bs-toggle="tab" data-bs-target="#transport" type="button" role="tab">
+                        <i class="fas fa-bus"></i> Transporte
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="payment-tab" data-bs-toggle="tab" data-bs-target="#payment" type="button" role="tab">
+                        <i class="fas fa-credit-card"></i> Pagos
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab">
+                        <i class="fas fa-bell"></i> Notificaciones
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">
+                        <i class="fas fa-shield-alt"></i> Seguridad
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="configTabsContent">
+                General Settings
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Nombre del Sistema</label>
+                                <input type="text" class="form-control" value="@Model.Configuracion.NombreSistema" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Universidad</label>
+                                <input type="text" class="form-control" value="@Model.Configuracion.NombreUniversidad" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Zona Horaria</label>
+                                <select class="form-select">
+                                    <option>UTC-5 (Bogotá)</option>
+                                    <option>UTC-6 (México)</option>
+                                    <option>UTC-3 (Buenos Aires)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Idioma por Defecto</label>
+                                <select class="form-select">
+                                    <option>Español</option>
+                                    <option>Inglés</option>
+                                    <option>Portugués</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Moneda</label>
+                                <select class="form-select">
+                                    <option>COP - Peso Colombiano</option>
+                                    <option>USD - Dólar Americano</option>
+                                    <option>EUR - Euro</option>
+                                </select>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Modo de Mantenimiento</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                Transport Settings
+                <div class="tab-pane fade" id="transport" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Capacidad Máxima por Vehículo</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.CapacidadMaximaVehiculo" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tiempo de Espera en Paradas (minutos)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.TiempoEsperaParadas" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Radio de Geofencing (metros)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.RadioGeofencing" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Velocidad Máxima Permitida (km/h)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.VelocidadMaxima" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tiempo Límite de Reserva (horas)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.TiempoLimiteReserva" />
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Permitir Reservas Múltiples</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                Payment Settings
+                <div class="tab-pane fade" id="payment" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tarifa Base</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" value="@Model.Configuracion.TarifaBase" step="0.01" />
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Descuento Estudiantes (%)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.DescuentoEstudiantes" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Descuento Empleados (%)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.DescuentoEmpleados" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Métodos de Pago Activos</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Tarjeta de Crédito</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Tarjeta de Débito</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">PayPal</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">Transferencia Bancaria</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                Notifications Settings
+                <div class="tab-pane fade" id="notifications" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Notificaciones por Email</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Confirmación de Reserva</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Recordatorio de Viaje</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Cambios en Horarios</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Mantenimiento Programado</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Notificaciones Push</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Vehículo Próximo</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Retrasos</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Promociones</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Encuestas</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                Security Settings
+                <div class="tab-pane fade" id="security" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tiempo de Sesión (minutos)</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.TiempoSesion" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Intentos de Login Máximos</label>
+                                <input type="number" class="form-control" value="@Model.Configuracion.IntentosLoginMaximos" />
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Autenticación de Dos Factores</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Política de Contraseñas</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Mínimo 8 caracteres</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label">Incluir números</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">Incluir símbolos</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">Mayúsculas y minúsculas</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function saveAllSettings() {
+        // Implementation for saving all configuration settings
+        alert('Configuración guardada exitosamente');
+    }
+</script>

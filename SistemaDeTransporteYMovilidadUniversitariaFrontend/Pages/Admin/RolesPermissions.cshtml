@@ -1,0 +1,225 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.RolesPermissionsModel
+@{
+    ViewData["Title"] = "Roles y Permisos";
+    Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    Header Section
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Gestión de Roles y Permisos</h1>
+            <p class="text-muted">Administra los roles del sistema y sus permisos asociados</p>
+        </div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createRoleModal">
+            <i class="fas fa-plus"></i> Crear Rol
+        </button>
+    </div>
+
+    Roles Overview
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Roles</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Roles.Count</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users-cog fa-2x" style="color: #0B8AD9;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Roles Activos</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Roles.Count(r => r.Activo)</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x" style="color: #3FA63C;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Permisos</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Permisos.Count</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-key fa-2x" style="color: #027333;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Usuarios con Roles</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.UsuariosConRoles</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-shield fa-2x" style="color: #D91E2E;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Roles Management
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold" style="color: #0B8AD9;">Roles del Sistema</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Nombre del Rol</th>
+                            <th>Descripción</th>
+                            <th>Usuarios</th>
+                            <th>Permisos</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var rol in Model.Roles)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-2">
+                                            <span class="badge" style="background-color: @GetRoleColor(rol.Nombre);">
+                                                <i class="fas @GetRoleIcon(rol.Nombre)"></i>
+                                            </span>
+                                        </div>
+                                        <strong>@rol.Nombre</strong>
+                                    </div>
+                                </td>
+                                <td>@rol.Descripcion</td>
+                                <td>
+                                    <span class="badge bg-info">@rol.CantidadUsuarios usuarios</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@rol.CantidadPermisos permisos</span>
+                                </td>
+                                <td>
+                                    @if (rol.Activo)
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="editRole(@rol.Id)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="viewPermissions(@rol.Id)">
+                                            <i class="fas fa-key"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRole(@rol.Id)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    Permissions Matrix
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold" style="color: #3FA63C;">Matriz de Permisos</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                    <thead>
+                        <tr>
+                            <th>Permiso</th>
+                            @foreach (var rol in Model.Roles.Where(r => r.Activo))
+                            {
+                                <th class="text-center">@rol.Nombre</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var permiso in Model.Permisos)
+                        {
+                            <tr>
+                                <td><strong>@permiso.Nombre</strong><br><small class="text-muted">@permiso.Descripcion</small></td>
+                                @foreach (var rol in Model.Roles.Where(r => r.Activo))
+                                {
+                                    <td class="text-center">
+                                        @if (Model.RolPermisos.Any(rp => rp.RolId == rol.Id && rp.PermisoId == permiso.Id))
+                                        {
+                                            <i class="fas fa-check text-success"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times text-danger"></i>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetRoleColor(string roleName)
+    {
+        return roleName switch
+        {
+            "Administrador" => "#0B8AD9",
+            "Gestor_Flota" => "#3FA63C",
+            "Conductor" => "#027333",
+            "Usuario" => "#D91E2E",
+            _ => "#6c757d"
+        };
+    }
+
+    private string GetRoleIcon(string roleName)
+    {
+        return roleName switch
+        {
+            "Administrador" => "fa-crown",
+            "Gestor_Flota" => "fa-truck",
+            "Conductor" => "fa-steering-wheel",
+            "Usuario" => "fa-user",
+            _ => "fa-circle"
+        };
+    }
+}

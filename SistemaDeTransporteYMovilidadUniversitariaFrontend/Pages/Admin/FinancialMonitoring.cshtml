@@ -1,0 +1,196 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.FinancialMonitoringModel
+@{
+    ViewData["Title"] = "Monitoreo Financiero";
+    Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    Header Section
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Monitoreo Financiero</h1>
+            <p class="text-muted">Análisis completo de ingresos, gastos y rentabilidad del sistema</p>
+        </div>
+        <div class="d-flex gap-2">
+            <select class="form-select" style="width: auto;">
+                <option>Último mes</option>
+                <option>Últimos 3 meses</option>
+                <option>Último año</option>
+            </select>
+            <button class="btn btn-outline-primary">
+                <i class="fas fa-download"></i> Exportar
+            </button>
+        </div>
+    </div>
+
+    Financial KPIs
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ingresos Totales</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@Model.TotalIngresos.ToString("N0")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x" style="color: #0B8AD9;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Gastos Operativos</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@Model.TotalGastos.ToString("N0")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-credit-card fa-2x" style="color: #3FA63C;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Ganancia Neta</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@((Model.TotalIngresos - Model.TotalGastos).ToString("N0"))</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x" style="color: #027333;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Margen de Ganancia</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@(Model.TotalIngresos > 0 ? ((Model.TotalIngresos - Model.TotalGastos) / Model.TotalIngresos * 100).ToString("F1") : "0")%</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-percentage fa-2x" style="color: #D91E2E;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Charts Row
+    <div class="row mb-4">
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold" style="color: #0B8AD9;">Tendencia de Ingresos vs Gastos</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="incomeExpenseChart" width="100%" height="40"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold" style="color: #3FA63C;">Distribución de Gastos</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="expenseDistributionChart" width="100%" height="40"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Financial Details Tables
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold" style="color: #0B8AD9;">Ingresos por Categoría</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Monto</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ingreso in Model.IngresosPorCategoria)
+                                {
+                                    <tr>
+                                        <td>@ingreso.Categoria</td>
+                                        <td>$@ingreso.Monto.ToString("N0")</td>
+                                        <td>@ingreso.Porcentaje.ToString("F1")%</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold" style="color: #3FA63C;">Gastos por Categoría</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Monto</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var gasto in Model.GastosPorCategoria)
+                                {
+                                    <tr>
+                                        <td>@gasto.Categoria</td>
+                                        <td>$@gasto.Monto.ToString("N0")</td>
+                                        <td>@gasto.Porcentaje.ToString("F1")%</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Charts initialization would go here
+    document.addEventListener('DOMContentLoaded', function() {
+        // Income vs Expense Chart
+        const ctx1 = document.getElementById('incomeExpenseChart').getContext('2d');
+        // Chart.js implementation here
+
+        // Expense Distribution Chart
+        const ctx2 = document.getElementById('expenseDistributionChart').getContext('2d');
+        // Chart.js implementation here
+    });
+</script>

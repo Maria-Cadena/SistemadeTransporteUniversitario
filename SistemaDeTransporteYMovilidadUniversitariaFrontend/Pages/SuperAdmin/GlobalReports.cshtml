@@ -1,0 +1,250 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.SuperAdmin.GlobalReportsModel
+@{
+    ViewData["Title"] = "Reportes Globales";
+    Layout = "~/Pages/Shared/_SuperAdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Reportes Globales del Sistema</h1>
+            <p class="text-muted">Análisis y métricas de toda la plataforma</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-outline-primary">
+                <i class="fas fa-download me-2"></i>Exportar
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-sync me-2"></i>Actualizar
+            </button>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Usuarios Totales
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalUsuarios.ToString("N0")</div>
+                            <div class="text-success small">
+                                <i class="fas fa-arrow-up"></i> +@Model.CrecimientoUsuarios% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x" style="color: #0B8AD9;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Ingresos Totales
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@Model.IngresosTotales.ToString("N0")</div>
+                            <div class="text-success small">
+                                <i class="fas fa-arrow-up"></i> +@Model.CrecimientoIngresos% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x" style="color: #3FA63C;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Viajes Realizados
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.ViajesRealizados.ToString("N0")</div>
+                            <div class="text-info small">
+                                <i class="fas fa-calendar"></i> Este mes: @Model.ViajesMesActual.ToString("N0")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-route fa-2x" style="color: #0B8AD9;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Satisfacción
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.PromedioSatisfaccion.ToString("F1")/5</div>
+                            <div class="text-warning small">
+                                <i class="fas fa-star"></i> Basado en @Model.TotalReseñas reseñas
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-smile fa-2x" style="color: #027333;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Charts Row
+    <div class="row mb-4">
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold" style="color: #0B8AD9;">Ingresos por Universidad</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-area">
+                        <canvas id="ingresosPorUniversidad"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold" style="color: #3FA63C;">Distribución de Usuarios</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-pie pt-4 pb-2">
+                        <canvas id="distribucionUsuarios"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Universities Performance Table
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold" style="color: #0B8AD9;">Rendimiento por Universidad</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Universidad</th>
+                            <th>Usuarios Activos</th>
+                            <th>Viajes/Mes</th>
+                            <th>Ingresos</th>
+                            <th>Satisfacción</th>
+                            <th>Estado Sistema</th>
+                            <th>Última Actividad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var reporte in Model.ReportesPorUniversidad)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="/placeholder.svg?height=32&width=32"
+                                             class="rounded-circle me-2" style="width: 32px; height: 32px;">
+                                        <div>
+                                            <div class="font-weight-bold">@reporte.NombreUniversidad</div>
+                                            <div class="text-muted small">@reporte.SiglasUniversidad</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-info">@reporte.UsuariosActivos</span>
+                                </td>
+                                <td>@reporte.ViajesMensuales.ToString("N0")</td>
+                                <td>$@reporte.IngresosMensuales.ToString("N0")</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="me-2">@reporte.PromedioSatisfaccion.ToString("F1")</span>
+                                        <div class="progress flex-grow-1" style="height: 8px;">
+                                            <div class="progress-bar" style="width: @((reporte.PromedioSatisfaccion / 5) * 100)%; background-color: #3FA63C;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (reporte.EstadoSistema == "Operativo")
+                                    {
+                                        <span class="badge badge-success">Operativo</span>
+                                    }
+                                    else if (reporte.EstadoSistema == "Mantenimiento")
+                                    {
+                                        <span class="badge badge-warning">Mantenimiento</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">Inactivo</span>
+                                    }
+                                </td>
+                                <td>@reporte.UltimaActividad.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Gráfico de Ingresos por Universidad
+    const ctx1 = document.getElementById('ingresosPorUniversidad').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.MesesLabels)),
+            datasets: [{
+                label: 'Ingresos Totales',
+                data: @Html.Raw(Json.Serialize(Model.IngresosPorMes)),
+                borderColor: '#0B8AD9',
+                backgroundColor: 'rgba(11, 138, 217, 0.1)',
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            }
+        }
+    });
+
+    // Gráfico de Distribución de Usuarios
+    const ctx2 = document.getElementById('distribucionUsuarios').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Estudiantes', 'Docentes', 'Administrativos', 'Otros'],
+            datasets: [{
+                data: @Html.Raw(Json.Serialize(Model.DistribucionUsuarios)),
+                backgroundColor: ['#0B8AD9', '#3FA63C', '#027333', '#D91E2E']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>

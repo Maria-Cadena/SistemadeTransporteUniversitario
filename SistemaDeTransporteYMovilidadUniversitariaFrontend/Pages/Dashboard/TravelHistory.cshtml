@@ -1,0 +1,460 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Dashboard.TravelHistoryModel
+@{
+    ViewData["Title"] = "Historial de Viajes";
+}
+
+<style>
+    :root {
+        --primary-color: #0B8AD9;
+        --secondary-color: #3FA63C;
+        --tertiary-color: #027333;
+        --quaternary-color: #D91E2E;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--tertiary-color));
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 15px;
+    }
+
+    .travel-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+        .travel-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+    .travel-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: between;
+        align-items: center;
+    }
+
+    .travel-body {
+        padding: 1.5rem;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-completed {
+        background-color: rgba(58, 163, 60, 0.1);
+        color: var(--secondary-color);
+        border: 1px solid var(--secondary-color);
+    }
+
+    .status-cancelled {
+        background-color: rgba(217, 30, 46, 0.1);
+        color: var(--quaternary-color);
+        border: 1px solid var(--quaternary-color);
+    }
+
+    .status-pending {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+        border: 1px solid #ffc107;
+    }
+
+    .travel-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-icon {
+        width: 35px;
+        height: 35px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.9rem;
+    }
+
+    .info-text {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+        color: #666;
+        margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .travel-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        border: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-rate {
+        background-color: var(--secondary-color);
+        color: white;
+    }
+
+        .btn-rate:hover {
+            background-color: var(--tertiary-color);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .btn-details {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+        .btn-details:hover {
+            background-color: #0a7bc4;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .filters-section {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .filter-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        align-items: end;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .pagination-custom {
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+        .pagination-custom .page-link {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .pagination-custom .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+</style>
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand-custom" href="/">
+            <i class="fas fa-bus"></i> TransporteU
+        </a>
+
+        <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto navbar-nav-custom">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Rutas">
+                        <i class="fas fa-route"></i> Rutas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Register">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/profile">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/TravelHistory">
+                        <i class="fas fa-user-plus"></i> ViajeHistoria
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Drivers">
+                        <i class="fas fa-user-plus"></i> Admin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Dashboard">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Fleet">
+                        <i class="fas fa-user-plus"></i> Fleet
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1><i class="fas fa-route"></i> Información de Rutas</h1>
+                <p class="lead">Consulta tu historial de Rutas</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero-section">
+<div class="container-fluid">
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2">
+                        <i class="fas fa-history"></i> Historial de Viajes
+                    </h1>
+                    <p class="mb-0 opacity-75">Revisa todos tus viajes pasados y califica tu experiencia</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-flex flex-column align-items-md-end">
+                        <span class="h4 mb-1">@(Model.TotalViajes)</span>
+                        <small class="opacity-75">Viajes realizados</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div></section>
+
+    <div class="container">
+        Filtros
+        <div class="filters-section">
+            <h5 class="mb-3">
+                <i class="fas fa-filter"></i> Filtrar Viajes
+            </h5>
+            <form method="get">
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="fechaInicio" class="form-label">Fecha Inicio</label>
+                        <input asp-for="FechaInicio" type="date" class="form-control" id="fechaInicio">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaFin" class="form-label">Fecha Fin</label>
+                        <input asp-for="FechaFin" type="date" class="form-control" id="fechaFin">
+                    </div>
+                    <div class="form-group">
+                        <label for="estado" class="form-label">Estado</label>
+                        <select asp-for="EstadoFiltro" class="form-select" id="estado">
+                            <option value="">Todos los estados</option>
+                            <option value="completado">Completados</option>
+                            <option value="cancelado">Cancelados</option>
+                            <option value="pendiente">Pendientes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        Lista de Viajes
+        @if (Model.Viajes != null && Model.Viajes.Any())
+        {
+            @foreach (var viaje in Model.Viajes)
+            {
+                <div class="travel-card">
+                    <div class="travel-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="info-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">@viaje.NombreRuta</h5>
+                                <small class="text-muted">Viaje #@viaje.Id.ToString().Substring(0, 8)</small>
+                            </div>
+                        </div>
+                        <span class="status-badge status-@viaje.Estado.ToLower()">
+                            @viaje.Estado
+                        </span>
+                    </div>
+
+                    <div class="travel-body">
+                        <div class="travel-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Fecha</div>
+                                    <div class="info-value">@viaje.FechaViaje.ToString("dd/MM/yyyy")</div>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Hora</div>
+                                    <div class="info-value">@viaje.HoraSalida.ToString(@"hh\:mm")</div>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Costo</div>
+                                    <div class="info-value">$@viaje.Costo.ToString("F2")</div>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Paradas</div>
+                                    <div class="info-value">@viaje.ParadaOrigen → @viaje.ParadaDestino</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="travel-actions">
+                            @if (viaje.Estado.ToLower() == "completado" && !viaje.TieneCalificacion)
+                            {
+                                <a href="/Dashboard/RateTrip/@viaje.Id" class="btn-action btn-rate">
+                                    <i class="fas fa-star"></i> Calificar Viaje
+                                </a>
+                            }
+
+                            <a href="/Dashboard/TripDetails/@viaje.Id" class="btn-action btn-details">
+                                <i class="fas fa-info-circle"></i> Ver Detalles
+                            </a>
+
+                            @if (viaje.Estado.ToLower() == "completado" && viaje.TieneCalificacion)
+                            {
+                                <span class="btn-action" style="background-color: #f8f9fa; color: #666; cursor: default;">
+                                    <i class="fas fa-check"></i> Ya calificado
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+        @if(Model.TotalPaginas > 1)
+        {
+                <nav aria-label="Navegación de páginas">
+                    <ul class="pagination pagination-custom">
+                        @if (Model.PaginaActual > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="?pagina=@(Model.PaginaActual - 1)&fechaInicio=@Model.FechaInicio&fechaFin=@Model.FechaFin&estado=@Model.EstadoFiltro">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                        }
+
+                        @for (int i = Math.Max(1, Model.PaginaActual - 2); i <= Math.Min(Model.TotalPaginas, Model.PaginaActual + 2); i++)
+                        {
+                            <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                                <a class="page-link" href="?pagina=@i&fechaInicio=@Model.FechaInicio&fechaFin=@Model.FechaFin&estado=@Model.EstadoFiltro">@i</a>
+                            </li>
+                        }
+
+                        @if (Model.PaginaActual < Model.TotalPaginas)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="?pagina=@(Model.PaginaActual + 1)&fechaInicio=@Model.FechaInicio&fechaFin=@Model.FechaFin&estado=@Model.EstadoFiltro">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h4>No tienes viajes registrados</h4>
+                <p class="mb-3">Cuando realices tu primer viaje, aparecerá aquí en tu historial.</p>
+                <a href="/Rutas" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus"></i> Explorar Rutas
+                </a>
+            </div>
+        }
+    </div>
+</div>
+

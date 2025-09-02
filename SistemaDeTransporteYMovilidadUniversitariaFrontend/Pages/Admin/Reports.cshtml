@@ -1,0 +1,275 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.ReportsModel
+@{
+    ViewData["Title"] = "Reportes y Análisis";
+    Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+
+}
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand-custom" href="/">
+            <i class="fas fa-bus"></i> TransporteU
+        </a>
+
+        <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto navbar-nav-custom">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Rutas">
+                        <i class="fas fa-route"></i> Rutas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Register">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/profile">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/TravelHistory">
+                        <i class="fas fa-user-plus"></i> ViajeHistoria
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Drivers">
+                        <i class="fas fa-user-plus"></i> Admin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Dashboard">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Fleet">
+                        <i class="fas fa-user-plus"></i> Fleet
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="min-h-screen bg-gray-50">
+    <div class="bg-white shadow-sm border-b border-gray-200 mb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Reportes y Análisis</h1>
+                    <p class="text-gray-600 mt-1">Estadísticas y métricas del sistema de transporte</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button class="bg-secondary text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        <i class="fas fa-download mr-2"></i>Exportar Datos
+                    </button>
+                    <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        <i class="fas fa-chart-line mr-2"></i>Generar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-blue-100">
+                        <i class="fas fa-route text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Viajes Completados</p>
+                        <p class="text-2xl font-bold text-gray-900">@Model.ViajesCompletados</p>
+                        <p class="text-sm text-green-600">+12% vs mes anterior</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-green-100">
+                        <i class="fas fa-gas-pump text-2xl text-green-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Consumo Combustible</p>
+                        <p class="text-2xl font-bold text-gray-900">@Model.ConsumoTotal L</p>
+                        <p class="text-sm text-red-600">+5% vs mes anterior</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-yellow-100">
+                        <i class="fas fa-users text-2xl text-yellow-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Pasajeros Transportados</p>
+                        <p class="text-2xl font-bold text-gray-900">@Model.PasajerosTransportados</p>
+                        <p class="text-sm text-green-600">+8% vs mes anterior</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-red-100">
+                        <i class="fas fa-exclamation-triangle text-2xl text-red-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Incidentes</p>
+                        <p class="text-2xl font-bold text-gray-900">@Model.TotalIncidentes</p>
+                        <p class="text-sm text-green-600">-15% vs mes anterior</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            Fuel Consumption Chart
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Consumo de Combustible</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 text-sm bg-primary text-white rounded-lg">Mensual</button>
+                            <button class="px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Semanal</button>
+                            <button class="px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Diario</button>
+                        </div>
+                    </div>
+                    <div class="h-80 bg-gray-50 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-chart-line text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-500">Gráfico de Consumo de Combustible</p>
+                            <p class="text-sm text-gray-400">Datos de los últimos 12 meses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Reportes Recientes</h3>
+                    <div class="space-y-4">
+                        @foreach (var reporte in Model.ReportesRecientes)
+                        {
+                            <div class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">@reporte.Nombre</h4>
+                                        <p class="text-sm text-gray-600">@reporte.Descripcion</p>
+                                        <p class="text-xs text-gray-500 mt-1">@reporte.FechaGeneracion.ToString("dd/MM/yyyy HH:mm")</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Ver">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors" title="Descargar">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+            Fuel Consumption Table
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">Consumo por Vehículo</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehículo</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Litros</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Costo</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Eficiencia</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach (var consumo in Model.ConsumoVehiculos)
+                            {
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-bus text-white text-sm"></i>
+                                            </div>
+                                            <div class="ml-3">
+                                                <div class="text-sm font-medium text-gray-900">@consumo.PlacaVehiculo</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@consumo.TotalLitros L</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Bs. @consumo.CostoTotal.ToString("N2")</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @(consumo.Eficiencia >= 8 ? "bg-green-100 text-green-800" : consumo.Eficiencia >= 6 ? "bg-yellow-100 text-yellow-800" : "bg-red-100 text-red-800")">
+                                            @consumo.Eficiencia km/L
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">Registro de Accidentes</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehículo</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Conductor</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Severidad</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach (var accidente in Model.AccidentesRecientes)
+                            {
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@accidente.FechaAccidente.ToString("dd/MM/yyyy")</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@accidente.PlacaVehiculo</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@accidente.NombreConductor</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @(accidente.Severidad == "Alta" ? "bg-red-100 text-red-800" : accidente.Severidad == "Media" ? "bg-yellow-100 text-yellow-800" : "bg-green-100 text-green-800")">
+                                            @accidente.Severidad
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,316 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.TripHistoryModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Historial de Viajes"; *@
+@*     Layout = "~/Pages/Shared/_UserLayout.cshtml"; *@
+@* } *@
+
+@* <div class="container-fluid px-4"> *@
+@*     Header Section *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="d-flex justify-content-between align-items-center"> *@
+@*                 <div> *@
+@*                     <h2 class="text-primary fw-bold mb-1">📜 Historial de Viajes</h2> *@
+@*                     <p class="text-muted mb-0">Revisa todos tus viajes anteriores</p> *@
+@*                 </div> *@
+@*                 <div class="d-flex gap-2"> *@
+@*                     <button class="btn btn-outline-primary" onclick="exportHistory()"> *@
+@*                         <i class="fas fa-download"></i> Exportar *@
+@*                     </button> *@
+@*                     <button class="btn btn-primary" onclick="generateReport()"> *@
+@*                         <i class="fas fa-chart-bar"></i> Reporte *@
+@*                     </button> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Summary Cards *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-gradient-primary text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.TotalViajes</h4> *@
+@*                             <p class="mb-0">Total Viajes</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-route fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-gradient-success text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">$@Model.TotalGastado.ToString("F2")</h4> *@
+@*                             <p class="mb-0">Total Gastado</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-dollar-sign fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-gradient-info text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.TiempoTotal</h4> *@
+@*                             <p class="mb-0">Tiempo Total</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-clock fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-gradient-warning text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.RutaFavorita</h4> *@
+@*                             <p class="mb-0">Ruta Favorita</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-heart fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Filters and Search *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card shadow-sm border-0"> *@
+@*                 <div class="card-body"> *@
+@*                     <form method="get" class="row g-3 align-items-end"> *@
+@*                         <div class="col-md-2"> *@
+@*                             <label class="form-label">Estado</label> *@
+@*                             <select class="form-select" name="estado"> *@
+@*                                 <option value="">Todos</option> *@
+@*                                 <option value="completado">Completados</option> *@
+@*                                 <option value="cancelado">Cancelados</option> *@
+@*                             </select> *@
+@*                         </div> *@
+@*                         <div class="col-md-2"> *@
+@*                             <label class="form-label">Desde</label> *@
+@*                             <input type="date" class="form-control" name="fechaDesde"> *@
+@*                         </div> *@
+@*                         <div class="col-md-2"> *@
+@*                             <label class="form-label">Hasta</label> *@
+@*                             <input type="date" class="form-control" name="fechaHasta"> *@
+@*                         </div> *@
+@*                         <div class="col-md-3"> *@
+@*                             <label class="form-label">Ruta</label> *@
+@*                             <input type="text" class="form-control" name="ruta" placeholder="Buscar por ruta..."> *@
+@*                         </div> *@
+@*                         <div class="col-md-2"> *@
+@*                             <button type="submit" class="btn btn-primary w-100"> *@
+@*                                 <i class="fas fa-search"></i> Buscar *@
+@*                             </button> *@
+@*                         </div> *@
+@*                         <div class="col-md-1"> *@
+@*                             <button type="button" class="btn btn-outline-secondary w-100" onclick="clearFilters()"> *@
+@*                                 <i class="fas fa-times"></i> *@
+@*                             </button> *@
+@*                         </div> *@
+@*                     </form> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Trip History List *@
+@*     @if (Model.Viajes?.Any() == true) *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 @foreach (var viaje in Model.Viajes) *@
+@*                 { *@
+@*                     <div class="card mb-3 shadow-sm border-0 trip-card"> *@
+@*                         <div class="card-body p-4"> *@
+@*                             <div class="row"> *@
+@*                                 <div class="col-md-8"> *@
+@*                                     <div class="d-flex align-items-center mb-2"> *@
+@*                                         <span class="badge bg-primary me-2">#@viaje.Id</span> *@
+@*                                         <h6 class="mb-0 fw-bold">@viaje.Ruta?.Nombre</h6> *@
+@*                                         <span class="badge ms-2 @GetStatusBadgeClass(viaje.Estado)"> *@
+@*                                             @GetStatusText(viaje.Estado) *@
+@*                                         </span> *@
+@*                                         @if (viaje.CalificacionPromedio > 0) *@
+@*                                         { *@
+@*                                             <div class="ms-2"> *@
+@*                                                 @for (int i = 1; i <= 5; i++) *@
+@*                                                 { *@
+@*                                                     <i class="fas fa-star @(i <= viaje.CalificacionPromedio ? "text-warning" : "text-muted")"></i> *@
+@*                                                 } *@
+@*                                             </div> *@
+@*                                         } *@
+@*                                     </div> *@
+@*                                     <div class="row text-sm text-muted mb-2"> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-calendar text-primary me-1"></i> *@
+@*                                             <strong>Fecha:</strong> @viaje.FechaViaje.ToString("dd/MM/yyyy") *@
+@*                                         </div> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-clock text-primary me-1"></i> *@
+@*                                             <strong>Duración:</strong> @viaje.DuracionReal min *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                     <div class="row text-sm text-muted"> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-map-marker-alt text-success me-1"></i> *@
+@*                                             <strong>Origen:</strong> @viaje.ParadaOrigen?.Nombre *@
+@*                                         </div> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-map-marker-alt text-danger me-1"></i> *@
+@*                                             <strong>Destino:</strong> @viaje.ParadaDestino?.Nombre *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                                 <div class="col-md-4 text-md-end"> *@
+@*                                     <div class="mb-2"> *@
+@*                                         <span class="h5 text-primary fw-bold">$@viaje.CostoTotal</span> *@
+@*                                         <br> *@
+@*                                         <small class="text-muted">@viaje.CantidadPasajeros pasajero(s)</small> *@
+@*                                     </div> *@
+@*                                     <div class="d-flex gap-2 justify-content-md-end flex-wrap"> *@
+@*                                         @if (viaje.Estado == "completado" && viaje.CalificacionPromedio == 0) *@
+@*                                         { *@
+@*                                             <a href="/User/RatingsReviews?viajeId=@viaje.Id" class="btn btn-sm btn-warning"> *@
+@*                                                 <i class="fas fa-star"></i> Calificar *@
+@*                                             </a> *@
+@*                                         } *@
+@*                                         <button class="btn btn-sm btn-outline-primary" onclick="viewTripDetails(@viaje.Id)"> *@
+@*                                             <i class="fas fa-info-circle"></i> Detalles *@
+@*                                         </button> *@
+@*                                         <button class="btn btn-sm btn-outline-secondary" onclick="repeatTrip(@viaje.Id)"> *@
+@*                                             <i class="fas fa-redo"></i> Repetir *@
+@*                                         </button> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 } *@
+
+@*                 Pagination *@
+@*                 <nav aria-label="Trip history pagination"> *@
+@*                     <ul class="pagination justify-content-center"> *@
+@*                         <li class="page-item"> *@
+@*                             <a class="page-link" href="#" aria-label="Previous"> *@
+@*                                 <span aria-hidden="true">&laquo;</span> *@
+@*                             </a> *@
+@*                         </li> *@
+@*                         <li class="page-item active"><a class="page-link" href="#">1</a></li> *@
+@*                         <li class="page-item"><a class="page-link" href="#">2</a></li> *@
+@*                         <li class="page-item"><a class="page-link" href="#">3</a></li> *@
+@*                         <li class="page-item"> *@
+@*                             <a class="page-link" href="#" aria-label="Next"> *@
+@*                                 <span aria-hidden="true">&raquo;</span> *@
+@*                             </a> *@
+@*                         </li> *@
+@*                     </ul> *@
+@*                 </nav> *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 <div class="card border-0 bg-light"> *@
+@*                     <div class="card-body text-center py-5"> *@
+@*                         <i class="fas fa-history fa-3x text-muted mb-3"></i> *@
+@*                         <h5>No tienes viajes registrados</h5> *@
+@*                         <p class="text-muted">¡Haz tu primer viaje y comenzará a aparecer aquí!</p> *@
+@*                         <a href="/User/SearchRoutes" class="btn btn-primary"> *@
+@*                             <i class="fas fa-search"></i> Buscar Rutas *@
+@*                         </a> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@* </div> *@
+
+@* <script> *@
+@*     function viewTripDetails(viajeId) { *@
+@*         // Implementar modal o página de detalles del viaje *@
+@*         console.log("[v0] Viewing trip details:", viajeId); *@
+@*     } *@
+
+@*     function repeatTrip(viajeId) { *@
+@*         // Redirigir a reservas con los datos del viaje anterior *@
+@*         window.location.href = `/User/Reservations?repeatTrip=${viajeId}`; *@
+@*     } *@
+
+@*     function exportHistory() { *@
+@*         // Implementar exportación de historial *@
+@*         console.log("[v0] Exporting trip history"); *@
+@*     } *@
+
+@*     function generateReport() { *@
+@*         // Implementar generación de reporte *@
+@*         console.log("[v0] Generating trip report"); *@
+@*     } *@
+
+@*     function clearFilters() { *@
+@*         document.querySelectorAll('input, select').forEach(input => { *@
+@*             if (input.type !== 'submit' && input.type !== 'button') { *@
+@*                 input.value = ''; *@
+@*             } *@
+@*         }); *@
+@*     } *@
+@* </script> *@
+
+@* <style> *@
+@*     .trip-card:hover { *@
+@*         transform: translateY(-2px); *@
+@*         transition: transform 0.2s ease; *@
+@*     } *@
+
+@*     .bg-gradient-primary { *@
+@*         background: linear-gradient(45deg, #0B8AD9, #3FA63C); *@
+@*     } *@
+
+@*     .bg-gradient-success { *@
+@*         background: linear-gradient(45deg, #3FA63C, #027333); *@
+@*     } *@
+
+@*     .bg-gradient-info { *@
+@*         background: linear-gradient(45deg, #0B8AD9, #027333); *@
+@*     } *@
+
+@*     .bg-gradient-warning { *@
+@*         background: linear-gradient(45deg, #D91E2E, #0B8AD9); *@
+@*     } *@
+
+@*     @functions { *@
+@*         private string GetStatusBadgeClass(string estado) *@
+@*         { *@
+@*             return estado?.ToLower() switch *@
+@*             { *@
+@*                 "completado" = > "bg-success", *@
+@*                 "cancelado" = > "bg-danger", *@
+@*                 "en_progreso" = > "bg-primary", *@
+@*                 _ = > "bg-secondary" *@
+@*             }; *@
+@*         } *@
+@*         private string GetStatusText(string estado) *@
+@*         { *@
+@*             return estado?.ToLower() switch *@
+@*             { *@
+@*                 "completado" = > "Completado", *@
+@*                 "cancelado" = > "Cancelado", *@
+@*                 "en_progreso" = > " E n Progreso", *@
+@*                 _ = > "Desconocido" *@
+@*             }; *@
+@*         } *@
+@*     } *@
+@* </style> *@
+

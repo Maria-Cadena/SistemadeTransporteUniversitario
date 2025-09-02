@@ -1,0 +1,287 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Rutas.IndexModel
+@{
+    Layout = "_RutasLayout";
+    ViewData["Title"] = "Ir a Destino";
+}
+
+@section Head {
+    <style>
+        .btn-pick {
+            background: #1c7f5d;
+            color: white;
+            border: 0;
+        }
+
+            .btn-pick:hover {
+                filter: brightness(1.05);
+            }
+
+        .route-info li {
+            padding: .35rem 0;
+        }
+    </style>
+}
+
+<div class="card card-rutas mb-3">
+    <div class="card-body">
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-lg-4">
+                <div class="d-grid gap-2">
+                    <!-- SOLO DESTINO -->
+                    <button id="btnEnd" class="btn btn-pick">
+                        <span class="badge badge-B me-2">B</span> Seleccione su destino en el mapa
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <input id="txtBuscar" class="form-control" placeholder="Buscar ruta por nombre..." />
+            </div>
+            <div class="col-6 col-lg-2 d-grid">
+                <button id="btnSugerir" class="btn btn-outline-success">Sugerir rutas</button>
+            </div>
+            <div class="col-6 col-lg-2 d-grid">
+                <select id="ddlRutas" class="form-select">
+                    <option value="">Seleccione una ruta…</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="map" class="mb-3"></div>
+
+<div id="panelRuta" class="card card-rutas d-none">
+    <div class="card-body">
+        <h5 class="mb-3">Detalles de la ruta <span id="lblRuta"></span></h5>
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Paradas (orden) y ETA</h6>
+                <ol id="listaParadas" class="route-info mb-0"></ol>
+            </div>
+            <div class="col-md-6">
+                <h6>Horarios programados</h6>
+                <ul id="listaHorarios" class="mb-3"></ul>
+                <h6>Tarifa</h6>
+                <div id="boxTarifa">—</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // ---- helpers
+        const R = x => x*Math.PI/180;
+        function haversine(a,b){
+          const dLat = R(b.lat-a.lat), dLon = R(b.lng-a.lng);
+          const s = Math.sin(dLat/2)**2 + Math.cos(R(a.lat))*Math.cos(R(b.lat))*Math.sin(dLon/2)**2;
+          return 6371000*2*Math.asin(Math.sqrt(s)); // m
+        }
+        function near(point, target, m=500){ return haversine(point, target) <= m; }
+
+        // ---- state
+        let map, origin=null, startMarker=null, endMarker=null, picking='none', poly=null, stopMarkers=[];
+        let rutas=[], paradas=[], rutasParadas=[], horariosRec=[], horariosEsp=[], tarifas=[];
+
+        // ---- map
+        function initMap(){
+          map = L.map('map');
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom: 19, attribution:'© OpenStreetMap'}).addTo(map);
+
+          // arregla mosaico: múltiples invalidates
+          function fixSize(){ try{ map.invalidateSize(); }catch{} }
+          setTimeout(fixSize, 0);
+          window.addEventListener('load', ()=>setTimeout(fixSize,150));
+          window.addEventListener('resize', ()=>setTimeout(fixSize,100));
+
+          locateMe(true);
+
+          map.on('click', e=>{
+            if(picking==='end') setEnd([e.latlng.lat, e.latlng.lng]);
+          });
+
+          // control "Ubicarme"
+          const LocateControl = L.Control.extend({
+            options:{ position:'bottomright' },
+            onAdd:function(){
+              const c = L.DomUtil.create('div','locate-control');
+              c.title='Actualizar mi ubicación'; c.innerHTML='📍';
+              L.DomEvent.disableClickPropagation(c);
+              c.addEventListener('click', ()=>locateMe(false));
+              return c;
+            }
+          });
+          map.addControl(new LocateControl());
+        }
+
+        function locateMe(initial=false){
+          if(!navigator.geolocation){
+            map.setView([-17.792, -63.197], 13); // fallback
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(p=>{
+            origin = { lat: p.coords.latitude, lng: p.coords.longitude };
+            map.setView([origin.lat, origin.lng], 14);
+            // marcador origen (solo lectura)
+            if(startMarker) startMarker.remove();
+            startMarker = L.marker([origin.lat, origin.lng], { icon: L.divIcon({
+              className:'', html:'<div style="transform:translate(-12px,-12px);width:24px;height:24px;background:#2d9cdb;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #2d9cdb;"></div>'})
+            }).addTo(map).bindTooltip('A: Tu ubicación',{permanent:true,offset:[0,-28]});
+            if(!initial) drawAB(); // si ya había destino, redibuja
+          }, _=>{
+            map.setView([-17.792, -63.197], 13);
+          }, {enableHighAccuracy:true, maximumAge:10000, timeout:8000});
+        }
+
+        function setEnd([lat,lng]){
+          if(endMarker) endMarker.remove();
+          endMarker = L.marker([lat,lng],{
+            draggable:true,
+            icon: L.divIcon({className:'',html:'<div style="transform:translate(-12px,-12px);width:24px;height:24px;background:#eb5757;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #eb5757;"></div>'})
+          }).addTo(map).bindTooltip('B: Destino',{permanent:true,offset:[0,-28]});
+          endMarker.on('dragend', drawAB);
+          drawAB();
+          // al poner destino, intenta sugerir ruta
+          setTimeout(sugerirRutas, 200);
+        }
+
+        function drawAB(){
+          if(poly){ poly.remove(); poly=null; }
+          if(startMarker && endMarker){
+            poly = L.polyline([startMarker.getLatLng(), endMarker.getLatLng()], {color:'#eb5757', weight:4, dashArray:'6,6'}).addTo(map);
+            map.fitBounds(poly.getBounds(), {padding:[40,40]});
+          }
+        }
+
+        // ---- API
+        async function loadData(){
+          const base = window.API_BASE;
+          const j = async url => {
+            try{ const r=await fetch(url); return r.ok?await r.json():[]; }catch{return [];}
+          };
+
+          [rutas, paradas, rutasParadas, horariosRec, horariosEsp, tarifas] = await Promise.all([
+            j(`${base}/api/Ruta`),
+            j(`${base}/api/Parada`),
+            j(`${base}/api/RutaParada`),
+            j(`${base}/api/HorarioRecurrente`), // si tu API aún no tiene, caerá a []
+            j(`${base}/api/HorarioEspecial`),
+            j(`${base}/api/Tarifa`)
+          ]);
+
+          // select + búsqueda
+          const ddl = document.getElementById('ddlRutas');
+          rutas.filter(r=>r.esActiva!==false).forEach(r=>{
+            const op = document.createElement('option');
+            op.value = r.id; op.textContent = r.nombre;
+            ddl.appendChild(op);
+          });
+          document.getElementById('txtBuscar').addEventListener('input', e=>{
+            const q = e.target.value.toLowerCase();
+            [...ddl.options].forEach((op,i)=>{ if(i===0) return; op.hidden = !op.textContent.toLowerCase().includes(q); });
+          });
+        }
+
+        // ---- sugerir ruta cercana al DESTINO
+        function sugerirRutas(){
+          if(!endMarker){ alert('Primero elija el DESTINO (B).'); return; }
+          const dest = endMarker.getLatLng();
+          const porRuta = rutasParadas.reduce((acc,rp)=>{ (acc[rp.idRuta]??=[]).push(rp); return acc; }, {});
+          const candidatas = rutas.filter(r=>{
+            const lst = porRuta[r.id]||[];
+            return lst.some(rp=>{
+              const par = paradas.find(p=>p.id===rp.idParada);
+              if(!par || par.latitud==null || par.longitud==null) return false;
+              return near({lat:+par.latitud, lng:+par.longitud}, dest, 600); // 600m
+            });
+          });
+          if(candidatas.length){
+            document.getElementById('ddlRutas').value = candidatas[0].id;
+            mostrarRutaSeleccionada();
+          }else{
+            alert('No se encontraron rutas cercanas al destino seleccionado.');
+          }
+        }
+
+        // ---- dibujar ruta seleccionada y detalles
+        function limpiarParadasDibujadas(){
+          stopMarkers.forEach(m=>m.remove());
+          stopMarkers = [];
+        }
+
+        function mostrarRutaSeleccionada(){
+          const ddl = document.getElementById('ddlRutas');
+          const id = +ddl.value;
+          if(!id) return;
+
+          limpiarParadasDibujadas();
+
+          const ruta = rutas.find(r=>r.id===id);
+          if(!ruta) return;
+
+          const rps = rutasParadas.filter(x=>x.idRuta===id).sort((a,b)=>a.orden-b.orden);
+          const coords = [];
+          const lista = document.getElementById('listaParadas'); lista.innerHTML='';
+          let acumulado = 0;
+
+          rps.forEach((rp,idx)=>{
+            const par = paradas.find(p=>p.id===rp.idParada);
+            if(!par || par.latitud==null || par.longitud==null) return;
+            const lat = +par.latitud, lng = +par.longitud;
+            coords.push([lat,lng]);
+
+            const marker = L.marker([lat,lng],{
+              icon: L.divIcon({className:'', html:`<div style="background:#fff;border:3px solid #166a4d;width:28px;height:28px;line-height:22px;border-radius:50%;text-align:center;font-weight:700;">${idx+1}</div>`})
+            }).addTo(map).bindTooltip(par.nombre||`Parada ${idx+1}`,{permanent:false});
+            stopMarkers.push(marker);
+
+            const eta = rp.tiempoPromedioLlegada ?? (idx*5);
+            acumulado = eta;
+            const li = document.createElement('li');
+            li.textContent = `${idx+1}. ${par.nombre ?? 'Parada'} — ETA: ${acumulado} min`;
+            lista.appendChild(li);
+          });
+
+          // polilínea de la ruta por paradas
+          if(coords.length>=2){
+            if(poly){ poly.remove(); poly=null; }
+            poly = L.polyline(coords,{color:'#eb5757', weight:5}).addTo(map);
+            map.fitBounds(poly.getBounds(), {padding:[40,40]});
+          }
+
+          // horarios
+          const ulH = document.getElementById('listaHorarios'); ulH.innerHTML='';
+          const rec = (horariosRec||[]).filter(h=>h.idRuta===id);
+          const esp = (horariosEsp||[]).filter(h=>h.idRuta===id);
+          if(rec.length===0 && esp.length===0) ulH.innerHTML='<li>No hay horarios cargados.</li>';
+          rec.forEach(h=>{
+            const li=document.createElement('li'); li.textContent = `${h.diasSemana}: ${h.horaSalida}`; ulH.appendChild(li);
+          });
+          esp.forEach(h=>{
+            const li=document.createElement('li'); li.textContent = `Especial ${h.fechaEspecial?.substring(0,10)}: ${h.horaSalida} — ${h.descripcion??''}`; ulH.appendChild(li);
+          });
+
+          // tarifa por zona
+          const box = document.getElementById('boxTarifa');
+          if(ruta.idZonaTarifa){
+            const t = (tarifas||[]).find(t=>t.idZona===ruta.idZonaTarifa && !t.isDeleted);
+            box.textContent = t ? `${t.nombre}: Bs ${Number(t.monto).toFixed(2)}` : '—';
+          }else{
+            box.textContent = '—';
+          }
+
+          document.getElementById('lblRuta').textContent = ruta.nombre;
+          document.getElementById('panelRuta').classList.remove('d-none');
+        }
+
+        // ---- listeners
+        document.getElementById('btnEnd').addEventListener('click', ()=>{ picking='end'; alert('Haz click en el mapa para fijar tu DESTINO (B).'); });
+        document.getElementById('btnSugerir').addEventListener('click', sugerirRutas);
+        document.getElementById('ddlRutas').addEventListener('change', mostrarRutaSeleccionada);
+
+        // ---- go
+        initMap();
+        loadData().catch(e=>console.error(e));
+    </script>
+}

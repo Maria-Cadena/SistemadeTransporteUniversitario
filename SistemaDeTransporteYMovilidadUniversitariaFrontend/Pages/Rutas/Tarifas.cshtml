@@ -1,0 +1,39 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Rutas.TarifasModel
+@{
+    Layout = "_RutasLayout";
+    ViewData["Title"] = "Tarifas";
+}
+<div class="card card-rutas">
+  <div class="card-body">
+    <h4 class="mb-3">Tarifas</h4>
+    <div id="tarifas" class="row g-3"></div>
+  </div>
+</div>
+
+@section Scripts{
+<script>
+const base=window.API_BASE;
+(async ()=>{
+  const [tarifas, zonas] = await Promise.all([
+    fetch(`${base}/api/Tarifa`).then(r=>r.json()).catch(()=>[]),
+    fetch(`${base}/api/ZonaTarifaria`).then(r=>r.json()).catch(()=>[])
+  ]);
+  const zonaById = Object.fromEntries(zonas.map(z=>[z.id,z]));
+  const wrap = document.getElementById('tarifas');
+  (tarifas||[]).filter(t=>!t.isDeleted).forEach(t=>{
+    const zona = zonaById[t.idZona] ? ` — Zona: ${zonaById[t.idZona].nombre}` : '';
+    const col = document.createElement('div'); col.className='col-md-6';
+    col.innerHTML = `
+      <div class="p-3 rounded" style="background:#e9f6f1;border:1px solid #cfe8df">
+        <div class="d-flex justify-content-between">
+          <strong>${t.nombre}</strong>
+          <span>Bs ${Number(t.monto).toFixed(2)}</span>
+        </div>
+        <div class="text-muted">${zona}</div>
+      </div>`;
+    wrap.appendChild(col);
+  });
+})();
+</script>
+}

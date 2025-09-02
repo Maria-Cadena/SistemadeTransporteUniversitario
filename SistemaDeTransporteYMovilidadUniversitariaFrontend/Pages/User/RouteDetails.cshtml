@@ -1,0 +1,179 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.RouteDetailsModel
+@{
+    ViewData["Title"] = "Detalles de Ruta";
+    Layout = "~/Pages/Shared/_UserLayout.cshtml";
+}
+
+<div class="container-fluid px-4 py-6">
+    Header Section
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h1 class="h3 mb-1" style="color: #0B8AD9;">@Model.Ruta?.Nombre</h1>
+                    <p class="text-muted mb-0">@Model.Ruta?.Descripcion</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-heart"></i> Favorito
+                    </button>
+                    <button class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;">
+                        <i class="fas fa-calendar-plus"></i> Reservar Viaje
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Route Info Cards
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 60px; height: 60px; background-color: rgba(11, 138, 217, 0.1);">
+                        <i class="fas fa-route fa-lg" style="color: #0B8AD9;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 60px; height: 60px; background-color: rgba(63, 166, 60, 0.1);">
+                        <i class="fas fa-clock fa-lg" style="color: #3FA63C;"></i>
+                    </div>
+                    @* <h6 class="card-title">Duración Estimada</h6> *@
+                    @* <h4 class="text-success mb-0">@(Model.Ruta?.DuracionEstimadaMinutos ?? 0) min</h4> *@
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 60px; height: 60px; background-color: rgba(2, 115, 51, 0.1);">
+                        <i class="fas fa-map-marker-alt fa-lg" style="color: #027333;"></i>
+                    </div>
+                    <h6 class="card-title">Total Paradas</h6>
+                    <h4 class="mb-0" style="color: #027333;">@Model.Paradas.Count</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 60px; height: 60px; background-color: rgba(217, 30, 46, 0.1);">
+                        <i class="fas fa-dollar-sign fa-lg" style="color: #D91E2E;"></i>
+                    </div>
+                    @* <h6 class="card-title">Tarifa</h6> *@
+                    @* <h4 class="mb-0" style="color: #D91E2E;">$@(Model.Tarifa?.Precio ?? 0)</h4> *@
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Route Map and Stops
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h5 class="mb-0">Mapa de la Ruta</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div id="routeMap" style="height: 400px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); position: relative;">
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <div class="text-center">
+                                <i class="fas fa-map fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">Mapa interactivo de la ruta</p>
+                                <small class="text-muted">Mostrando @Model.Paradas.Count paradas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h5 class="mb-0">Lista de Paradas</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                        @* @foreach (var parada in Model.Paradas.OrderBy(p => p.OrdenParada)) *@
+                        @* { *@
+                        @*     <div class="list-group-item border-0 py-3"> *@
+                        @*         <div class="d-flex align-items-center"> *@
+                        @*             <div class="rounded-circle d-flex align-items-center justify-content-center me-3" *@
+                        @*                  style="width: 40px; height: 40px; background-color: #0B8AD9; color: white; font-weight: bold;"> *@
+                        @*                 @parada.OrdenParada *@
+                        @*             </div> *@
+                        @*             <div class="flex-grow-1"> *@
+                        @*                 <h6 class="mb-1">@parada.Parada?.Nombre</h6> *@
+                        @*                 <small class="text-muted">@parada.Parada?.Direccion</small> *@
+                        @*             </div> *@
+                        @*             <div class="text-end"> *@
+                        @*                 <small class="text-muted">@parada.TiempoEstimadoMinutos min</small> *@
+                        @*             </div> *@
+                        @*         </div> *@
+                        @*     </div> *@
+                        @* } *@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Schedule Section
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h5 class="mb-0">Horarios Disponibles</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var horario in Model.Horarios)
+                        {
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="card border border-primary">
+                                    <div class="card-body">
+                                        @* <div class="d-flex justify-content-between align-items-center mb-2"> *@
+                                        @*     <h6 class="mb-0">@horario.DiaSemana</h6> *@
+                                        @*     <span class="badge bg-primary">Activo</span> *@
+                                        @* </div> *@
+                                        @* <p class="mb-2"> *@
+                                        @*     <i class="fas fa-clock text-muted me-2"></i> *@
+                                        @*     @horario.HoraInicio?.ToString("HH:mm") - @horario.HoraFin?.ToString("HH:mm") *@
+                                        @* </p> *@
+                                        @* <p class="mb-0 small text-muted"> *@
+                                        @*     Frecuencia: @horario.FrecuenciaMinutos min *@
+                                        @* </p> *@
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+    .list-group-item:hover {
+        background-color: rgba(11, 138, 217, 0.05);
+    }
+</style>

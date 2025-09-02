@@ -1,0 +1,213 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Public.ServicesModel
+@{
+    ViewData["Title"] = "Nuestros Servicios";
+}
+<section class="hero-section" style="z-index: 10; position: relative;  overflow: hidden;">
+    <section class="position-relative overflow-hidden" style="background: linear-gradient(135deg, #0B8AD9 0%, #3FA63C 100%); min-height: 60vh;">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-6" style="padding: 4% 3%;">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Servicios de Transporte Universitario
+                    </h1>
+                    <p class="lead text-white mb-4">
+                        Conectamos estudiantes con soluciones de movilidad inteligentes, seguras y sostenibles para toda la comunidad universitaria.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="/Account/Register" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-user-plus me-2"></i>Registrarse
+                        </a>
+                        <a href="#servicios" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-arrow-down me-2"></i>Ver Servicios
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image"></div>
+
+            </div>
+        </div>
+        <div class="position-absolute top-0 end-0 opacity-25">
+            <i class="fas fa-bus fa-10x text-white"></i>
+        </div>
+    </section>
+</section>
+
+<div class="container-fluid p-0">
+    
+    <section id="servicios" class="py-5" style="padding: 0 3%">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 fw-bold mb-3" style="color: #0B8AD9;">Nuestros Servicios</h2>
+                    <p class="lead text-muted">Soluciones completas de transporte para la comunidad universitaria</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #0B8AD9, #3FA63C); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-route fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #0B8AD9;">Rutas Inteligentes</h4>
+                            <p class="text-muted mb-4">
+                                Sistema de rutas optimizadas que conectan todos los campus universitarios con horarios precisos y frecuencias regulares.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Múltiples rutas disponibles</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Horarios optimizados</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Cobertura completa del campus</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #3FA63C, #027333); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-mobile-alt fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #3FA63C;">Seguimiento en Tiempo Real</h4>
+                            <p class="text-muted mb-4">
+                                Monitorea la ubicación de los vehículos en tiempo real y recibe notificaciones sobre llegadas y retrasos.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>GPS en tiempo real</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Notificaciones push</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Tiempos de llegada precisos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #027333, #0B8AD9); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-ticket-alt fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #027333;">Reservas Digitales</h4>
+                            <p class="text-muted mb-4">
+                                Sistema de reservas online que te permite asegurar tu lugar en el vehículo y gestionar tus viajes.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Reservas anticipadas</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Gestión de viajes</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Historial completo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #D91E2E, #0B8AD9); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-shield-alt fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #D91E2E;">Seguridad Garantizada</h4>
+                            <p class="text-muted mb-4">
+                                Conductores certificados, vehículos inspeccionados regularmente y protocolos de seguridad estrictos.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Conductores certificados</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Vehículos inspeccionados</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Protocolos de seguridad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #0B8AD9, #D91E2E); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-credit-card fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #0B8AD9;">Pagos Flexibles</h4>
+                            <p class="text-muted mb-4">
+                                Múltiples opciones de pago: tarjetas, transferencias, efectivo y planes estudiantiles especiales.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Múltiples métodos de pago</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Descuentos estudiantiles</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Planes de suscripción</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, #3FA63C, #D91E2E); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-headset fa-2x text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: #3FA63C;">Soporte 24/7</h4>
+                            <p class="text-muted mb-4">
+                                Atención al cliente disponible las 24 horas para resolver cualquier consulta o emergencia.
+                            </p>
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Soporte continuo</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Chat en línea</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Atención de emergencias</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-5" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="p-4">
+                        <h2 class="display-4 fw-bold" style="color: #0B8AD9;">@Model.TotalUniversidades+</h2>
+                        <p class="text-muted">Universidades Conectadas</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="p-4">
+                        <h2 class="display-4 fw-bold" style="color: #3FA63C;">@Model.TotalEstudiantes+</h2>
+                        <p class="text-muted">Estudiantes Registrados</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="p-4">
+                        <h2 class="display-4 fw-bold" style="color: #027333;">@Model.TotalRutas+</h2>
+                        <p class="text-muted">Rutas Activas</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="p-4">
+                        <h2 class="display-4 fw-bold" style="color: #D91E2E;">@Model.ViajesCompletados+</h2>
+                        <p class="text-muted">Viajes Completados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+</div>
+<section class="py-5" style="background: linear-gradient(135deg, #027333 0%, #0B8AD9 100%); padding:0% 3%;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="text-white fw-bold mb-2">¿Listo para comenzar tu viaje?</h3>
+                <p class="text-white mb-0">Únete a miles de estudiantes que ya disfrutan de nuestro servicio de transporte.</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <a href="/Account/Register" class="btn btn-light btn-lg px-4">
+                    <i class="fas fa-rocket me-2"></i>Comenzar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<link rel="stylesheet" href="~/css/public/service.css" asp-append-version="true" />

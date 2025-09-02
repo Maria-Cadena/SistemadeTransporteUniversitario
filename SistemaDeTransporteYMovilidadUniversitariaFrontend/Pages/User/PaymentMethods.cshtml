@@ -1,0 +1,306 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.PaymentMethodsModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Métodos de Pago"; *@
+@*     Layout = "~/Pages/Shared/_UserLayout.cshtml"; *@
+@* } *@
+
+@* <div class="container-fluid px-4 py-6"> *@
+@*     Header Section *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="d-flex align-items-center justify-content-between"> *@
+@*                 <div> *@
+@*                     <h1 class="h3 mb-1" style="color: #0B8AD9;">Métodos de Pago</h1> *@
+@*                     <p class="text-muted mb-0">Gestiona tus tarjetas y métodos de pago</p> *@
+@*                 </div> *@
+@*                 <button class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;" data-bs-toggle="modal" data-bs-target="#addPaymentModal"> *@
+@*                     <i class="fas fa-plus"></i> Agregar Método *@
+@*                 </button> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Payment Stats *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(11, 138, 217, 0.1);"> *@
+@*                         <i class="fas fa-credit-card fa-lg" style="color: #0B8AD9;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Métodos Activos</h6> *@
+@*                     <h4 class="text-primary mb-0">@Model.MetodosPago.Count</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(63, 166, 60, 0.1);"> *@
+@*                         <i class="fas fa-shield-alt fa-lg" style="color: #3FA63C;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Métodos Verificados</h6> *@
+@*                     <h4 class="text-success mb-0">@Model.MetodosPago.Count(m => m.EsVerificado)</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(2, 115, 51, 0.1);"> *@
+@*                         <i class="fas fa-star fa-lg" style="color: #027333;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Método Principal</h6> *@
+@*                     <h4 class="mb-0" style="color: #027333;">@(Model.MetodosPago.Any(m => m.EsPrincipal) ? "1" : "0")</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(217, 30, 46, 0.1);"> *@
+@*                         <i class="fas fa-chart-line fa-lg" style="color: #D91E2E;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Gasto Mensual</h6> *@
+@*                     <h4 class="mb-0" style="color: #D91E2E;">$@Model.GastoMensual</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Payment Methods *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-header bg-white border-bottom-0 py-3"> *@
+@*                     <h5 class="mb-0">Mis Métodos de Pago</h5> *@
+@*                 </div> *@
+@*                 <div class="card-body"> *@
+@*                     @if (Model.MetodosPago.Any()) *@
+@*                     { *@
+@*                         <div class="row"> *@
+@*                             @foreach (var metodo in Model.MetodosPago) *@
+@*                             { *@
+@*                                 <div class="col-md-6 col-lg-4 mb-4"> *@
+@*                                     <div class="card payment-card @(metodo.EsPrincipal ? "border-primary" : "border-light")"> *@
+@*                                         <div class="card-body"> *@
+@*                                             @if (metodo.EsPrincipal) *@
+@*                                             { *@
+@*                                                 <div class="d-flex justify-content-between align-items-center mb-3"> *@
+@*                                                     <span class="badge bg-primary">Principal</span> *@
+@*                                                     <i class="fas fa-star text-warning"></i> *@
+@*                                                 </div> *@
+@*                                             } *@
+
+@*                                             <div class="d-flex align-items-center mb-3"> *@
+@*                                                 @if (metodo.MetodoPago.NombreMetodo == "Tarjeta de Crédito") *@
+@*                                                 { *@
+@*                                                     <i class="fab fa-cc-visa fa-2x text-primary me-3"></i> *@
+@*                                                 } *@
+@*                                                 else if (metodo.MetodoPago.NombreMetodo == "Tarjeta de Débito") *@
+@*                                                 { *@
+@*                                                     <i class="fab fa-cc-mastercard fa-2x text-warning me-3"></i> *@
+@*                                                 } *@
+@*                                                 else *@
+@*                                                 { *@
+@*                                                     <i class="fas fa-wallet fa-2x text-success me-3"></i> *@
+@*                                                 } *@
+@*                                                 <div> *@
+@*                                                     <h6 class="mb-0">@metodo.TipoMetodo</h6> *@
+@*                                                     <small class="text-muted">**** **** **** @metodo.NumeroTarjeta?.Substring(Math.Max(0, metodo.NumeroTarjeta.Length - 4))</small> *@
+@*                                                 </div> *@
+@*                                             </div> *@
+
+@*                                             <div class="mb-3"> *@
+@*                                                 <small class="text-muted">Titular: @metodo.NombreTitular</small><br> *@
+@*                                                 <small class="text-muted">Vence: @metodo.FechaVencimiento?.ToString("MM/yy")</small> *@
+@*                                             </div> *@
+
+@*                                             <div class="d-flex justify-content-between align-items-center"> *@
+@*                                                 <div> *@
+@*                                                     @if (metodo.EsVerificado) *@
+@*                                                     { *@
+@*                                                         <span class="badge bg-success"> *@
+@*                                                             <i class="fas fa-check me-1"></i>Verificado *@
+@*                                                         </span> *@
+@*                                                     } *@
+@*                                                     else *@
+@*                                                     { *@
+@*                                                         <span class="badge bg-warning"> *@
+@*                                                             <i class="fas fa-exclamation me-1"></i>Pendiente *@
+@*                                                         </span> *@
+@*                                                     } *@
+@*                                                 </div> *@
+@*                                                 <div class="dropdown"> *@
+@*                                                     <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown"> *@
+@*                                                         <i class="fas fa-ellipsis-v"></i> *@
+@*                                                     </button> *@
+@*                                                     <ul class="dropdown-menu"> *@
+@*                                                         <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i>Editar</a></li> *@
+@*                                                         @if (!metodo.MetodoPago) *@
+@*                                                         { *@
+@*                                                             <li><a class="dropdown-item" href="#"><i class="fas fa-star me-2"></i>Hacer Principal</a></li> *@
+@*                                                         } *@
+@*                                                         <li><hr class="dropdown-divider"></li> *@
+@*                                                         <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash me-2"></i>Eliminar</a></li> *@
+@*                                                     </ul> *@
+@*                                                 </div> *@
+@*                                             </div> *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             } *@
+@*                         </div> *@
+@*                     } *@
+@*                     else *@
+@*                     { *@
+@*                         <div class="text-center py-5"> *@
+@*                             <i class="fas fa-credit-card fa-3x text-muted mb-3"></i> *@
+@*                             <h5 class="text-muted">No tienes métodos de pago registrados</h5> *@
+@*                             <p class="text-muted">Agrega tu primera tarjeta para realizar pagos</p> *@
+@*                             <button class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;" data-bs-toggle="modal" data-bs-target="#addPaymentModal"> *@
+@*                                 <i class="fas fa-plus"></i> Agregar Método de Pago *@
+@*                             </button> *@
+@*                         </div> *@
+@*                     } *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     <div class="row"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-header bg-white border-bottom-0 py-3"> *@
+@*                     <h5 class="mb-0">Historial de Transacciones</h5> *@
+@*                 </div> *@
+@*                 <div class="card-body p-0"> *@
+@*                     <div class="table-responsive"> *@
+@*                         <table class="table table-hover mb-0"> *@
+@*                             <thead class="table-light"> *@
+@*                                 <tr> *@
+@*                                     <th>Fecha</th> *@
+@*                                     <th>Descripción</th> *@
+@*                                     <th>Método</th> *@
+@*                                     <th>Estado</th> *@
+@*                                     <th class="text-end">Monto</th> *@
+@*                                 </tr> *@
+@*                             </thead> *@
+@*                             <tbody> *@
+@*                                 @foreach (var transaccion in Model.Transacciones.Take(10)) *@
+@*                                 { *@
+@*                                     <tr> *@
+@*                                         <td>@transaccion.FechaTransaccion.ToString("dd/MM/yyyy")</td> *@
+@*                                         <td> *@
+@*                                             <div> *@
+@*                                                 <strong>Viaje - @transaccion.Reserva.AsientoViaje.Viaje.Ruta.Nombre/strong> *@
+@*                                                 <br><small class="text-muted">@transaccion.Reserva.AsientoViaje.Viaje.Ruta.Nombre *@
+@*                                                     → @transaccion.Reserva.AsientoViaje.Viaje.Ruta.Nombre/small> *@
+@*                                             </div> *@
+@*                                         </td> *@
+@*                                         <td> *@
+@*                                             <span class="badge bg-light text-dark"> *@
+@*                                                 @transaccion.MetodoPago.NombreMetodo *@
+@*                                             </span> *@
+@*                                         </td> *@
+@*                                         <td> *@
+@*                                             @if (transaccion.EstadoTransaccion == "Completada") *@
+@*                                             { *@
+@*                                                 <span class="badge bg-success">Completada</span> *@
+@*                                             } *@
+@*                                             else if (transaccion.EstadoTransaccion == "Pendiente") *@
+@*                                             { *@
+@*                                                 <span class="badge bg-warning">Pendiente</span> *@
+@*                                             } *@
+@*                                             else *@
+@*                                             { *@
+@*                                                 <span class="badge bg-danger">Fallida</span> *@
+@*                                             } *@
+@*                                         </td> *@
+@*                                         <td class="text-end"> *@
+@*                                             <strong style="color: #D91E2E;">$@transaccion.MontoTransaccion</strong> *@
+@*                                         </td> *@
+@*                                     </tr> *@
+@*                                 } *@
+@*                             </tbody> *@
+@*                         </table> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+@* <div class="modal fade" id="addPaymentModal" tabindex="-1"> *@
+@*     <div class="modal-dialog"> *@
+@*         <div class="modal-content"> *@
+@*             <div class="modal-header"> *@
+@*                 <h5 class="modal-title">Agregar Método de Pago</h5> *@
+@*                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button> *@
+@*             </div> *@
+@*             <div class="modal-body"> *@
+@*                 <form> *@
+@*                     <div class="mb-3"> *@
+@*                         <label class="form-label">Tipo de Método</label> *@
+@*                         <select class="form-select"> *@
+@*                             <option>Tarjeta de Crédito</option> *@
+@*                             <option>Tarjeta de Débito</option> *@
+@*                             <option>Billetera Digital</option> *@
+@*                         </select> *@
+@*                     </div> *@
+@*                     <div class="mb-3"> *@
+@*                         <label class="form-label">Número de Tarjeta</label> *@
+@*                         <input type="text" class="form-control" placeholder="1234 5678 9012 3456"> *@
+@*                     </div> *@
+@*                     <div class="row"> *@
+@*                         <div class="col-md-6 mb-3"> *@
+@*                             <label class="form-label">Fecha de Vencimiento</label> *@
+@*                             <input type="text" class="form-control" placeholder="MM/YY"> *@
+@*                         </div> *@
+@*                         <div class="col-md-6 mb-3"> *@
+@*                             <label class="form-label">CVV</label> *@
+@*                             <input type="text" class="form-control" placeholder="123"> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                     <div class="mb-3"> *@
+@*                         <label class="form-label">Nombre del Titular</label> *@
+@*                         <input type="text" class="form-control" placeholder="Nombre completo"> *@
+@*                     </div> *@
+@*                     <div class="form-check"> *@
+@*                         <input class="form-check-input" type="checkbox" id="setPrincipal"> *@
+@*                         <label class="form-check-label" for="setPrincipal"> *@
+@*                             Establecer como método principal *@
+@*                         </label> *@
+@*                     </div> *@
+@*                 </form> *@
+@*             </div> *@
+@*             <div class="modal-footer"> *@
+@*                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button> *@
+@*                 <button type="button" class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;"> *@
+@*                     Agregar Método *@
+@*                 </button> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+@* <style> *@
+@*     .payment-card { *@
+@*         transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; *@
+@*     } *@
+
+@*         .payment-card:hover { *@
+@*             transform: translateY(-2px); *@
+@*             box-shadow: 0 4px 12px rgba(0,0,0,0.1); *@
+@*         } *@
+
+@*         .payment-card.border-primary { *@
+@*             box-shadow: 0 0 0 2px rgba(11, 138, 217, 0.2); *@
+@*         } *@
+@* </style> *@
+

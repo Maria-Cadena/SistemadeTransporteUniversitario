@@ -1,0 +1,202 @@
+﻿
+
+.route-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+    .route-card:hover {
+        transform: translateY(-5px);
+    }
+
+.route-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.route-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.route-description {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+}
+
+.route-body {
+    padding: 1.5rem;
+}
+
+.stops-container {
+    margin-bottom: 1.5rem;
+}
+
+.stop-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .stop-item:last-child {
+        border-bottom: none;
+    }
+
+.stop-number {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 1rem;
+    font-size: 0.9rem;
+}
+
+.stop-name {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.stop-time {
+    color: var(--tertiary-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.schedule-section {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.schedule-title {
+    color: var(--tertiary-color);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.schedule-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.time-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.fare-info {
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.fare-amount {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.fare-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.filter-section {
+    background-color: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.btn-filter {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    border-radius: 20px;
+    padding: 0.5rem 1.5rem;
+}
+
+    .btn-filter:hover {
+        background-color: var(--tertiary-color);
+        border-color: var(--tertiary-color);
+    }
+
+.alert-info-custom {
+    background-color: #e3f2fd;
+    border-color: var(--primary-color);
+    color: var(--tertiary-color);
+    border-radius: 10px;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+    color: var(--primary-color);
+}
+
+.no-routes {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8)), linear-gradient(135deg, var(--primary-color) 0%, var(--tertiary-color) 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+    /* Added margin-top to account for fixed navbar */
+    margin-top: 80px;
+    position: relative; /* Esencial para posicionar la imagen */
+    overflow: hidden; /* Oculta cualquier parte de la imagen que se salga */
+}
+
+
+.hero-content {
+    padding: 4rem 2rem;
+    z-index: 10; /* Asegura que el contenido esté sobre la imagen */
+}
+
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%; /* Ocupa todo el ancho */
+    height: 100%;
+    /* Añade dos imágenes, separadas por una coma */
+    background-image: url('/images/imageRoute.png'), url('/images/imageAuto.png');
+    /* Posiciona ambas imágenes */
+    background-position: left center, right center;
+    background-size: 50% 100%, 50% 100%;
+    background-repeat: no-repeat;
+    /* Crea una máscara de degradado en el centro para difuminar la transición */
+    mask-image: radial-gradient(circle, black 80%, transparent 100%);
+    mask-repeat: no-repeat;
+    opacity: 0.3; /* Ajusta la transparencia aquí (0.0 a 1.0) */
+    z-index: 1;
+}

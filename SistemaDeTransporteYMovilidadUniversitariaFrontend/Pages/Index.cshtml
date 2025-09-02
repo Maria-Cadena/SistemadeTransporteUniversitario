@@ -1,0 +1,173 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sistema de Transporte Universitario";
+}
+
+<section class="hero-section">
+    <div class="hero-image"></div>
+
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="display-4 mb-4">¡Bienvenido al Sistema de Transporte Universitario!</h1>
+                <p class="lead mb-5">
+                    Conectamos tu campus con rutas eficientes, horarios precisos y tarifas accesibles.
+                    Planifica tus viajes, consulta horarios en tiempo real y mantente conectado con tu universidad.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/Account/Login" class="btn btn-primary-custom">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                    <a href="/Account/Register" class="btn btn-secondary-custom">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </a>
+                </div>
+            </div>
+            </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class=features>
+    <div class="container" >
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="mb-4">¿Por qué elegir nuestro sistema?</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h4>Rutas Optimizadas</h4>
+                    <p>Red completa de rutas diseñadas para conectar eficientemente todos los puntos del campus y la ciudad.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Horarios Precisos</h4>
+                    <p>Consulta horarios actualizados y recibe notificaciones sobre cambios o retrasos en tiempo real.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h4>Tarifas Estudiantiles</h4>
+                    <p>Tarifas especiales para estudiantes con descuentos y planes de pago flexibles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h2>Red de Transporte Universitario</h2>
+                <p class="lead">Explora nuestra red de rutas y paradas estratégicamente ubicadas</p>
+            </div>
+        </div>
+        <div class="map-container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div style="background-color: #e9ecef; height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <div class="text-center">
+                            <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                            <h4>Mapa Interactivo del Sistema</h4>
+                            <p>Visualiza todas las rutas, paradas y conexiones disponibles</p>
+                            <small class="text-muted">* Mapa estático - Funcionalidad completa disponible después del registro</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" style="padding:3% 0">
+                    <h5 class="mb-3">Rutas Principales</h5>
+                    @if (Model.RutasDestacadas != null && Model.RutasDestacadas.Any())
+                    {
+                        @foreach (var ruta in Model.RutasDestacadas)
+                        {
+                            <div class="route-preview">
+                                <i class="fas fa-bus"></i> @ruta.Nombre
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="route-preview"><i class="fas fa-bus"></i> Ruta Campus Norte</div>
+                        <div class="route-preview"><i class="fas fa-bus"></i> Ruta Campus Sur</div>
+                        <div class="route-preview"><i class="fas fa-bus"></i> Ruta Centro Ciudad</div>
+                        <div class="route-preview"><i class="fas fa-bus"></i> Ruta Residencias</div>
+                    }
+
+                    <div class="mt-4">
+                        <a href="/Rutas" class="btn btn-outline-primary">
+                            <i class="fas fa-info-circle"></i> Ver Información Completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalRutas</span>
+                    <span>Rutas Activas</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalParadas</span>
+                    <span>Paradas Disponibles</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalUsuarios</span>
+                    <span>Usuarios Registrados</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.PorcentajePuntualidad%</span>
+                    <span>Puntualidad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="mb-4">¿Listo para comenzar?</h2>
+                <p class="lead mb-4">
+                    Únete a miles de estudiantes que ya utilizan nuestro sistema de transporte.
+                    Regístrate ahora y obtén acceso completo a todas las funcionalidades.
+                </p>
+                <a href="/Account/Register" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-rocket"></i> Comenzar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />

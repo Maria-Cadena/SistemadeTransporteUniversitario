@@ -1,0 +1,727 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Dashboard.ProfileModel
+@{
+    ViewData["Title"] = "Perfil y Configuración";
+}
+
+<style>
+    :root {
+        --primary-color: #0B8AD9;
+        --secondary-color: #3FA63C;
+        --tertiary-color: #027333;
+        --quaternary-color: #D91E2E;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(50px, -50px);
+        }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        object-fit: cover;
+        margin-bottom: 1rem;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+        .profile-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+    .card-header {
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 1.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .form-floating {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(11, 138, 217, 0.25);
+        }
+
+    .btn-custom {
+        padding: 0.75rem 2rem;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+    }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(11, 138, 217, 0.3);
+            color: white;
+        }
+
+    .btn-danger-custom {
+        background: linear-gradient(135deg, var(--quaternary-color), #c82333);
+        color: white;
+    }
+
+        .btn-danger-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(217, 30, 46, 0.3);
+            color: white;
+        }
+
+    .payment-method {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(11, 138, 217, 0.05);
+        }
+
+        .payment-method.active {
+            border-color: var(--secondary-color);
+            background-color: rgba(58, 163, 60, 0.1);
+        }
+
+    .payment-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1rem;
+    }
+
+    .subscription-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .subscription-item:hover {
+            background-color: #f8f9fa;
+        }
+
+    .route-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .route-icon {
+        width: 35px;
+        height: 35px;
+        background: var(--secondary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.9rem;
+    }
+
+    .toggle-switch {
+        position: relative;
+        width: 60px;
+        height: 30px;
+        background-color: #ccc;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        .toggle-switch.active {
+            background-color: var(--secondary-color);
+        }
+
+    .toggle-slider {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 24px;
+        height: 24px;
+        background-color: white;
+        border-radius: 50%;
+        transition: transform 0.3s;
+    }
+
+    .toggle-switch.active .toggle-slider {
+        transform: translateX(30px);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 auto 1rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .alert-custom {
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 1.5rem;
+    }
+
+    .file-upload {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+    .upload-btn {
+        background: var(--secondary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+        .upload-btn:hover {
+            background: var(--tertiary-color);
+        }
+
+    
+
+    }
+</style>
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand-custom" href="/">
+            <i class="fas fa-bus"></i> TransporteU
+        </a>
+
+        <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto navbar-nav-custom">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Rutas">
+                        <i class="fas fa-route"></i> Rutas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Register">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/profile">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/TravelHistory">
+                        <i class="fas fa-user-plus"></i> ViajeHistoria
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Drivers">
+                        <i class="fas fa-user-plus"></i> Admin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Dashboard">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Fleet">
+                        <i class="fas fa-user-plus"></i> Fleet
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1><i class="fas fa-route"></i> Información de Rutas</h1>
+                <p class="lead">Configura y personaliza tu perfil</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero-section">
+<div class="container-fluid">
+    <div class="profile-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <img src="@(Model.Usuario?.UrlFotoPerfil ?? "/placeholder.svg?height=120&width=120")"
+                         alt="Foto de perfil" class="profile-avatar">
+                    <div class="file-upload">
+                        <input type="file" id="profilePhoto" accept="image/*">
+                        <div class="upload-btn">
+                            <i class="fas fa-camera"></i> Cambiar foto
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h1 class="mb-2">@Model.Usuario?.NombreCompleto</h1>
+                    <p class="mb-1 opacity-75">
+                        <i class="fas fa-envelope"></i> @Model.Usuario?.Email
+                    </p>
+                    <p class="mb-0 opacity-75">
+                        <i class="fas fa-calendar"></i> Miembro desde @Model.Usuario?.FechaRegistro.ToString("MMMM yyyy")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="stat-number">@(Model.TotalViajes ?? 0)</div>
+                <div class="stat-label">Viajes Realizados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-number">$@(Model.TotalGastado?.ToString("F2") ?? "0.00")</div>
+                <div class="stat-label">Total Gastado</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-number">@(Model.CalificacionPromedio?.ToString("F1") ?? "N/A")</div>
+                <div class="stat-label">Calificación Promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="stat-number">@(Model.SuscripcionesActivas ?? 0)</div>
+                <div class="stat-label">Rutas Suscritas</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="profile-card">
+                    <div class="card-header">
+                        <i class="fas fa-user"></i> Información Personal
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                        {
+                            <div class="alert alert-success alert-custom">
+                                <i class="fas fa-check-circle"></i> @Model.SuccessMessage
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                        {
+                            <div class="alert alert-danger alert-custom">
+                                <i class="fas fa-exclamation-triangle"></i> @Model.ErrorMessage
+                            </div>
+                        }
+
+                        <form method="post" asp-page-handler="UpdateProfile">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="FirstName" class="form-control" id="firstName" placeholder="Nombre">
+                                        <label for="firstName">Nombre</label>
+                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="LastName" class="form-control" id="lastName" placeholder="Apellido">
+                                        <label for="lastName">Apellido</label>
+                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-floating">
+                                <input asp-for="Email" class="form-control" id="email" placeholder="Correo">
+                                <label for="email">Correo Electrónico</label>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating">
+                                <input asp-for="Phone" class="form-control" id="phone" placeholder="Teléfono">
+                                <label for="phone">Teléfono</label>
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating">
+                                <textarea asp-for="Biography" class="form-control" id="biography" placeholder="Biografía" style="height: 100px;"></textarea>
+                                <label for="biography">Biografía</label>
+                                <span asp-validation-for="Biography" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-custom btn-primary-custom">
+                                <i class="fas fa-save"></i> Guardar Cambios
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="profile-card">
+                    <div class="card-header">
+                        <i class="fas fa-lock"></i> Cambiar Contraseña
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-page-handler="ChangePassword">
+                            <div class="form-floating">
+                                <input asp-for="CurrentPassword" type="password" class="form-control" id="currentPassword" placeholder="Contraseña actual">
+                                <label for="currentPassword">Contraseña Actual</label>
+                                <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating">
+                                <input asp-for="NewPassword" type="password" class="form-control" id="newPassword" placeholder="Nueva contraseña">
+                                <label for="newPassword">Nueva Contraseña</label>
+                                <span asp-validation-for="NewPassword" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating">
+                                <input asp-for="ConfirmNewPassword" type="password" class="form-control" id="confirmNewPassword" placeholder="Confirmar contraseña">
+                                <label for="confirmNewPassword">Confirmar Nueva Contraseña</label>
+                                <span asp-validation-for="ConfirmNewPassword" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-custom btn-danger-custom">
+                                <i class="fas fa-key"></i> Cambiar Contraseña
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="card-header">
+                <i class="fas fa-credit-card"></i> Métodos de Pago
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @if (Model.MetodosPago != null && Model.MetodosPago.Any())
+                    {
+                        @foreach (var metodo in Model.MetodosPago)
+                        {
+                            <div class="col-md-6">
+                                <div class="payment-method @(metodo.EsPrincipal ? "active" : "")">
+                                    <div class="d-flex align-items-center">
+                                        <div class="payment-icon">
+                                            <i class="fas fa-@metodo.Icono"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">@metodo.Nombre</h6>
+                                            <small class="text-muted">@metodo.Descripcion</small>
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#"><i class="fas fa-edit"></i> Editar</a></li>
+                                                <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash"></i> Eliminar</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-4">
+                            <i class="fas fa-credit-card" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                            <h5>No tienes métodos de pago registrados</h5>
+                            <p class="text-muted">Agrega un método de pago para facilitar tus reservas</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="button" class="btn btn-custom btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addPaymentModal">
+                        <i class="fas fa-plus"></i> Agregar Método de Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="profile-card">
+            <div class="card-header">
+                <i class="fas fa-bell"></i> Notificaciones de Rutas
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">Recibe notificaciones sobre retrasos, cambios de horario y actualizaciones de tus rutas favoritas.</p>
+
+                @if (Model.SuscripcionesRutas != null && Model.SuscripcionesRutas.Any())
+                {
+                    @foreach (var suscripcion in Model.SuscripcionesRutas)
+                    {
+                        <div class="subscription-item">
+                            <div class="route-info">
+                                <div class="route-icon">
+                                    <i class="fas fa-bus"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">@suscripcion.NombreRuta</h6>
+                                    <small class="text-muted">@suscripcion.Descripcion</small>
+                                </div>
+                            </div>
+                            <div class="toggle-switch @(suscripcion.Activa ? "active" : "")" onclick="toggleSubscription(@suscripcion.Id)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="fas fa-bell-slash" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <h5>No tienes suscripciones activas</h5>
+                        <p class="text-muted">Suscríbete a rutas para recibir notificaciones importantes</p>
+                        <a href="/Rutas" class="btn btn-custom btn-primary-custom">
+                            <i class="fas fa-plus"></i> Explorar Rutas
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<div class="modal fade" id="addPaymentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Método de Pago</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" asp-page-handler="AddPaymentMethod">
+                    <div class="form-floating mb-3">
+                        <select class="form-select" id="paymentType" name="TipoMetodo">
+                            <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                        </select>
+                        <label for="paymentType">Tipo de Método</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="cardNumber" name="NumeroTarjeta" placeholder="Número de tarjeta">
+                        <label for="cardNumber">Número de Tarjeta</label>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="expiryDate" name="FechaVencimiento" placeholder="MM/AA">
+                                <label for="expiryDate">Fecha Vencimiento</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cvv" name="CVV" placeholder="CVV">
+                                <label for="cvv">CVV</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="cardName" name="NombreTarjeta" placeholder="Nombre en la tarjeta">
+                        <label for="cardName">Nombre en la Tarjeta</label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="setPrimary" name="EsPrincipal">
+                        <label class="form-check-label" for="setPrimary">
+                            Establecer como método principal
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-custom btn-primary-custom">Agregar Método</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSubscription(subscriptionId) {
+        const toggle = event.currentTarget;
+        toggle.classList.toggle('active');
+
+        // Aquí harías la llamada AJAX para actualizar la suscripción
+        fetch(`/api/SuscripcionRuta/${subscriptionId}/toggle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (!data.success) {
+                // Revertir el cambio si falló
+                toggle.classList.toggle('active');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            toggle.classList.toggle('active');
+        });
+    }
+
+    // Manejo de carga de foto de perfil
+    document.getElementById('profilePhoto').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const formData = new FormData();
+            formData.append('profilePhoto', file);
+
+            fetch('/Dashboard/Profile?handler=UploadPhoto', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Error al subir la foto');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al subir la foto');
+            });
+        }
+    });
+</script>

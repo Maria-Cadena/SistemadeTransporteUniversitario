@@ -1,0 +1,259 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.AccountSettingsModel
+@{
+    ViewData["Title"] = "Configuración de Cuenta";
+    Layout = "~/Pages/Shared/_UserLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">Configuración de Cuenta</h1>
+            <p class="text-muted">Administra tu cuenta y preferencias del sistema</p>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="account-tab" data-bs-toggle="tab" data-bs-target="#account" type="button" role="tab">
+                        <i class="fas fa-user"></i> Cuenta
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="privacy-tab" data-bs-toggle="tab" data-bs-target="#privacy" type="button" role="tab">
+                        <i class="fas fa-shield-alt"></i> Privacidad
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab">
+                        <i class="fas fa-bell"></i> Notificaciones
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="preferences-tab" data-bs-toggle="tab" data-bs-target="#preferences" type="button" role="tab">
+                        <i class="fas fa-cog"></i> Preferencias
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="settingsTabsContent">
+                <div class="tab-pane fade show active" id="account" role="tabpanel">
+                    <form method="post" asp-page-handler="UpdateAccount">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" asp-for="Usuario.Persona.NombreCompleto" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" asp-for="Usuario.Persona.Apellido" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" asp-for="Usuario.Email" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" asp-for="Telefono" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Fecha de Nacimiento</label>
+                                    <input type="date" class="form-control" asp-for="Usuario.Persona.FechaNacimiento" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Género</label>
+                                    <select class="form-select" asp-for="Usuario.Persona.Genero">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="M">Masculino</option>
+                                        <option value="F">Femenino</option>
+                                        <option value="O">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Dirección</label>
+                                    <textarea class="form-control" asp-for="Usuario.Persona.Direccion" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="privacy" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Visibilidad del Perfil</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Mostrar nombre en calificaciones</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Permitir contacto de otros usuarios</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Mostrar historial de viajes públicos</label>
+                            </div>
+
+                            <h6 class="mb-3">Compartir Datos</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Compartir datos para análisis</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Recibir ofertas personalizadas</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Seguridad de la Cuenta</h6>
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-key"></i> Cambiar Contraseña
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-outline-info btn-sm">
+                                    <i class="fas fa-mobile-alt"></i> Configurar 2FA
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-outline-warning btn-sm">
+                                    <i class="fas fa-download"></i> Descargar Mis Datos
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Eliminar Cuenta
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="notifications" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Notificaciones por Email</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Confirmación de reservas</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Recordatorios de viaje</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Cambios en rutas</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Promociones y ofertas</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Newsletter semanal</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Notificaciones Push</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Vehículo próximo a llegar</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Retrasos en el servicio</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Nuevas rutas disponibles</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Solicitudes de calificación</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox">
+                                <label class="form-check-label">Alertas de emergencia</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success">
+                        <i class="fas fa-save"></i> Guardar Preferencias
+                    </button>
+                </div>
+
+                <div class="tab-pane fade" id="preferences" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Idioma Preferido</label>
+                                <select class="form-select">
+                                    <option>Español</option>
+                                    <option>Inglés</option>
+                                    <option>Portugués</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tema de la Aplicación</label>
+                                <select class="form-select">
+                                    <option>Claro</option>
+                                    <option>Oscuro</option>
+                                    <option>Automático</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Parada Favorita</label>
+                                <select class="form-select">
+                                    <option>Seleccionar parada...</option>
+                                    @foreach (var parada in Model.Paradas)
+                                    {
+                                        <option value="@parada.Id">@parada.Nombre</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Ruta Más Utilizada</label>
+                                <select class="form-select">
+                                    <option>Seleccionar ruta...</option>
+                                    @foreach (var ruta in Model.Rutas)
+                                    {
+                                        <option value="@ruta.Id">@ruta.Nombre</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Horario Preferido</label>
+                                <select class="form-select">
+                                    <option>Mañana (6:00 - 12:00)</option>
+                                    <option>Tarde (12:00 - 18:00)</option>
+                                    <option>Noche (18:00 - 22:00)</option>
+                                </select>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" checked>
+                                <label class="form-check-label">Recordar mis preferencias de búsqueda</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success">
+                        <i class="fas fa-save"></i> Guardar Preferencias
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

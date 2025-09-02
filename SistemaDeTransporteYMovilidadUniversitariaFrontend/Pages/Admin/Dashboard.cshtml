@@ -1,0 +1,248 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Panel de Administración";
+    Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+}
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand-custom" href="/">
+            <i class="fas fa-bus"></i> TransporteU
+        </a>
+
+        <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto navbar-nav-custom">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Rutas">
+                        <i class="fas fa-route"></i> Rutas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account/Register">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/profile">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Dashboard/TravelHistory">
+                        <i class="fas fa-user-plus"></i> ViajeHistoria
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Drivers">
+                        <i class="fas fa-user-plus"></i> Admin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Dashboard">
+                        <i class="fas fa-user-plus"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Fleet">
+                        <i class="fas fa-user-plus"></i> Fleet
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="min-h-screen bg-gray-50">
+
+    <div class="bg-white shadow-sm border-b border-gray-200 mb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Panel de Administración</h1>
+                    <p class="text-gray-600 mt-1">Gestión integral del sistema de transporte universitario</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                        Sistema Activo
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        Última actualización: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-blue-100">
+                        <i class="fas fa-bus text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Vehículos</p>
+                        <p class="text-3xl font-bold text-gray-900">@Model.TotalVehiculos</p>
+                        <p class="text-sm text-green-600">@Model.VehiculosActivos activos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-green-100">
+                        <i class="fas fa-route text-2xl text-green-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Rutas Activas</p>
+                        <p class="text-3xl font-bold text-gray-900">@Model.RutasActivas</p>
+                        <p class="text-sm text-blue-600">@Model.TotalParadas paradas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-yellow-100">
+                        <i class="fas fa-user-tie text-2xl text-yellow-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Conductores</p>
+                        <p class="text-3xl font-bold text-gray-900">@Model.TotalConductores</p>
+                        <p class="text-sm text-green-600">@Model.ConductoresActivos disponibles</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-lg bg-purple-100">
+                        <i class="fas fa-calendar-day text-2xl text-purple-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Viajes Hoy</p>
+                        <p class="text-3xl font-bold text-gray-900">@Model.ViajesHoy</p>
+                        <p class="text-sm text-blue-600">@Model.ViajesCompletados completados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Acciones Rápidas</h3>
+                    <div class="space-y-3">
+                        <a href="/Admin/Routes" class="flex items-center p-3 rounded-lg hover:bg-blue-50 transition-colors group">
+                            <div class="p-2 rounded-lg bg-blue-100 group-hover:bg-blue-200">
+                                <i class="fas fa-map-marked-alt text-blue-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-medium text-gray-900">Gestionar Rutas</p>
+                                <p class="text-sm text-gray-500">Crear y editar rutas</p>
+                            </div>
+                        </a>
+
+                        <a href="/Admin/Fleet" class="flex items-center p-3 rounded-lg hover:bg-green-50 transition-colors group">
+                            <div class="p-2 rounded-lg bg-green-100 group-hover:bg-green-200">
+                                <i class="fas fa-truck text-green-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-medium text-gray-900">Gestionar Flota</p>
+                                <p class="text-sm text-gray-500">Vehículos y mantenimiento</p>
+                            </div>
+                        </a>
+
+                        <a href="/Admin/Drivers" class="flex items-center p-3 rounded-lg hover:bg-yellow-50 transition-colors group">
+                            <div class="p-2 rounded-lg bg-yellow-100 group-hover:bg-yellow-200">
+                                <i class="fas fa-users text-yellow-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-medium text-gray-900">Gestionar Personal</p>
+                                <p class="text-sm text-gray-500">Conductores y empleados</p>
+                            </div>
+                        </a>
+
+                        <a href="/Admin/Reports" class="flex items-center p-3 rounded-lg hover:bg-purple-50 transition-colors group">
+                            <div class="p-2 rounded-lg bg-purple-100 group-hover:bg-purple-200">
+                                <i class="fas fa-chart-bar text-purple-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-medium text-gray-900">Reportes y Análisis</p>
+                                <p class="text-sm text-gray-500">Estadísticas del sistema</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Mantenimientos Recientes</h3>
+                            <a href="/Admin/Fleet" class="text-blue-600 hover:text-blue-700 text-sm font-medium">Ver todos</a>
+                        </div>
+                        <div class="space-y-3">
+                            @foreach (var mantenimiento in Model.MantenimientosRecientes)
+                            {
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="p-2 rounded-lg bg-orange-100">
+                                            <i class="fas fa-wrench text-orange-600"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="font-medium text-gray-900">@mantenimiento.TipoMantenimiento</p>
+                                            <p class="text-sm text-gray-500">Vehículo: @mantenimiento.PlacaVehiculo</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-medium text-gray-900">@mantenimiento.FechaInicio.ToString("dd/MM")</p>
+                                        <p class="text-xs text-gray-500">@mantenimiento.Estado</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Alertas del Sistema</h3>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">@Model.AlertasActivas alertas</span>
+                        </div>
+                        <div class="space-y-3">
+                            @foreach (var alerta in Model.AlertasRecientes)
+                            {
+                                <div class="flex items-start p-3 border-l-4 @(alerta.Tipo == "critica" ? "border-red-500 bg-red-50" : alerta.Tipo == "advertencia" ? "border-yellow-500 bg-yellow-50" : "border-blue-500 bg-blue-50")">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas @(alerta.Tipo == "critica" ? "fa-exclamation-triangle text-red-600" : alerta.Tipo == "advertencia" ? "fa-exclamation-circle text-yellow-600" : "fa-info-circle text-blue-600")"></i>
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium text-gray-900">@alerta.Mensaje</p>
+                                        <p class="text-xs text-gray-500 mt-1">@alerta.Timestamp.ToString("dd/MM/yyyy HH:mm")</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

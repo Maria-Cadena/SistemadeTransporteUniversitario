@@ -1,0 +1,468 @@
+﻿@page
+@model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.Public.RutaModel
+@{
+
+	ViewData["Title"] = "Información de Rutas";
+
+}
+
+<section class="hero-section">
+
+
+
+	<div class="hero-image"></div>
+
+	<div class="container hero-content">
+
+		<div class="row">
+
+			<div class="col-12 text-center">
+
+				<h1><i class="fas fa-route"></i> Información de Rutas</h1>
+
+				<p class="lead">Consulta horarios, paradas y tarifas de todas nuestras rutas disponibles</p>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</section>
+
+
+
+
+
+<div class="container">
+
+	<!-- Filter Section -->
+
+	<div class="filter-section">
+
+		<div class="row align-items-center">
+
+			<div class="col-md-8">
+
+				<h5 class="mb-3 mb-md-0"><i class="fas fa-filter"></i> Filtrar Rutas</h5>
+
+			</div>
+
+			<div class="col-md-4 text-md-end">
+
+				<button class="btn btn-filter" onclick="toggleFilters()">
+
+					<i class="fas fa-sliders-h"></i> Filtros Avanzados
+
+				</button>
+
+			</div>
+
+		</div>
+
+		<div id="advanced-filters" style="display: none;" class="mt-3">
+
+			<div class="row">
+
+				<div class="col-md-4">
+
+					<label class="form-label">Zona Tarifaria</label>
+
+					<select class="form-select">
+
+						<option value="">Todas las zonas</option>
+
+						<option value="1">Zona 1 - Campus</option>
+
+						<option value="2">Zona 2 - Centro</option>
+
+					</select>
+
+				</div>
+
+				<div class="col-md-4">
+
+					<label class="form-label">Horario</label>
+
+					<select class="form-select">
+
+						<option value="">Todos los horarios</option>
+
+						<option value="morning">Mañana (6:00 - 12:00)</option>
+
+						<option value="afternoon">Tarde (12:00 - 18:00)</option>
+
+						<option value="evening">Noche (18:00 - 22:00)</option>
+
+					</select>
+
+				</div>
+
+				<div class="col-md-4">
+
+					<label class="form-label">Estado</label>
+
+					<select class="form-select">
+
+						<option value="">Todas</option>
+
+						<option value="active">Solo activas</option>
+
+					</select>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+
+	<!-- Info Alert -->
+
+	<div class="alert alert-info-custom" role="alert">
+
+		<i class="fas fa-info-circle"></i>
+
+		<strong>Información importante:</strong> Los horarios mostrados son aproximados.
+
+		Para obtener información en tiempo real y funcionalidades avanzadas,
+
+		<a href="/Account/Register" class="alert-link">regístrate en nuestro sistema</a>.
+
+	</div>
+
+
+
+	<!-- Routes List -->
+	@if (Model.Rutas != null && Model.Rutas.Any())
+
+	{
+
+		@foreach (var ruta in Model.Rutas)
+
+		{
+
+			<div class="route-card">
+
+				<div class="route-header">
+
+					<h3 class="route-name">
+
+						<i class="fas fa-bus"></i> @ruta.Nombre
+
+					</h3>
+
+					@if (!string.IsNullOrEmpty(ruta.Descripcion))
+
+					{
+
+						<p class="route-description">@ruta.Descripcion</p>
+
+					}
+
+				</div>
+
+
+
+				<div class="route-body">
+
+					<div class="row">
+
+						<div class="col-lg-8">
+
+							<!-- Stops -->
+
+							<div class="stops-container">
+
+								<h5 class="mb-3">
+
+									<i class="fas fa-map-marker-alt"></i> Paradas Principales
+
+								</h5>
+
+								@if (Model.ParadasPorRuta.ContainsKey(ruta.Id) && Model.ParadasPorRuta[ruta.Id].Any())
+
+								{
+
+									@foreach (var parada in Model.ParadasPorRuta[ruta.Id])
+
+									{
+
+										<div class="stop-item">
+
+											<div class="stop-number">@parada.Orden</div>
+
+											<div class="stop-name">@parada.Parada.Nombre</div>
+
+											@if (parada.TiempoPromedioLlegada.HasValue)
+
+											{
+
+												<div class="stop-time">~@parada.TiempoPromedioLlegada min</div>
+
+											}
+
+										</div>
+
+									}
+
+								}
+
+								else
+
+								{
+
+									<p class="text-muted">No hay información de paradas disponible</p>
+
+								}
+
+							</div>
+
+
+
+							<!-- Schedule -->
+
+							<div class="schedule-section">
+
+								<h6 class="schedule-title">
+
+									<i class="fas fa-clock"></i> Horarios Programados
+
+								</h6>
+
+								@if (Model.HorariosPorRuta.ContainsKey(ruta.Id) && Model.HorariosPorRuta[ruta.Id].Any())
+
+								{
+
+									<div class="schedule-times">
+
+										@foreach (var horario in Model.HorariosPorRuta[ruta.Id].Take(6))
+
+										{
+
+											<span class="time-badge">@horario.HoraSalida.ToString(@"hh\:mm")</span>
+
+										}
+
+										@if (Model.HorariosPorRuta[ruta.Id].Count > 6)
+
+										{
+
+											<span class="time-badge">+@(Model.HorariosPorRuta[ruta.Id].Count - 6) más</span>
+
+										}
+
+									</div>
+
+									<small class="text-muted mt-2 d-block">
+
+										Días: @string.Join(", ", Model.HorariosPorRuta[ruta.Id].SelectMany(h => h.DiasSemana.Split(',')).Distinct())
+
+									</small>
+
+								}
+
+								else
+
+								{
+
+									<p class="text-muted mb-0">Horarios no disponibles</p>
+
+								}
+
+							</div>
+
+						</div>
+
+
+
+						<div class="col-lg-4">
+
+							<!-- Fare Information -->
+
+							<div class="fare-info">
+
+								<div class="fare-amount">
+
+									@if (Model.TarifasPorRuta.ContainsKey(ruta.Id) && Model.TarifasPorRuta[ruta.Id].Any())
+
+									{
+
+										var tarifaMinima = Model.TarifasPorRuta[ruta.Id].Min(t => t.Monto);
+
+										<span>Bs. @tarifaMinima.ToString("F2")</span>
+
+									}
+
+									else
+
+									{
+
+										<span>Bs. 2.50</span>
+
+									}
+
+								</div>
+
+								<div class="fare-label">Tarifa desde</div>
+
+
+
+								@if (Model.TarifasPorRuta.ContainsKey(ruta.Id) && Model.TarifasPorRuta[ruta.Id].Count > 1)
+
+								{
+
+									<hr style="border-color: rgba(255,255,255,0.3); margin: 0.75rem 0;">
+
+									<small>
+
+										@foreach (var tarifa in Model.TarifasPorRuta[ruta.Id])
+
+										{
+
+											<div>@tarifa.Nombre: Bs. @tarifa.Monto.ToString("F2")</div>
+
+										}
+
+									</small>
+
+								}
+
+							</div>
+
+
+
+							<!-- Duration -->
+
+							<div class="mt-3 text-center">
+
+								<small class="text-muted">
+
+									<i class="fas fa-hourglass-half"></i>
+
+									Duración estimada:
+
+									@if (Model.ParadasPorRuta.ContainsKey(ruta.Id))
+
+									{
+
+										var tiempoTotal = Model.ParadasPorRuta[ruta.Id].Sum(p => p.TiempoPromedioLlegada ?? 5);
+
+										<strong>@tiempoTotal min</strong>
+
+									}
+
+									else
+
+									{
+
+										<strong>30-45 min</strong>
+
+									}
+
+								</small>
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		}
+
+	}
+
+	else if (ViewData.ModelState.IsValid)
+
+	{
+
+		<div class="loading-spinner">
+
+			<i class="fas fa-spinner fa-spin fa-3x"></i>
+
+			<p class="mt-3">Cargando información de rutas...</p>
+
+		</div>
+
+	}
+
+	else
+
+	{
+
+		<div class="no-routes">
+
+			<i class="fas fa-exclamation-triangle fa-3x"></i>
+
+			<h4 class="mt-3">No se pudieron cargar las rutas</h4>
+
+			<p>Por favor, intente nuevamente más tarde.</p>
+
+			<button class="btn btn-primary" onclick="location.reload()">
+
+				<i class="fas fa-refresh"></i> Reintentar
+
+			</button>
+
+		</div>
+
+	}
+
+
+
+	<!-- Call to Action -->
+
+	<div class="text-center mt-5 mb-4">
+
+		<div class="alert alert-info-custom">
+
+			<h5><i class="fas fa-star"></i> ¿Quieres más funcionalidades?</h5>
+
+			<p class="mb-3">Regístrate para acceder a seguimiento en tiempo real, notificaciones personalizadas y mucho más.</p>
+
+			<a href="/Account/Register" class="btn btn-filter">
+
+				<i class="fas fa-user-plus"></i> Registrarse Gratis
+
+			</a>
+
+		</div>
+
+	</div>
+
+</div>
+
+
+
+<script>
+
+	function toggleFilters() {
+
+		const filters = document.getElementById('advanced-filters');
+
+		if (filters.style.display === 'none') {
+
+			filters.style.display = 'block';
+
+		} else {
+
+			filters.style.display = 'none';
+
+		}
+
+	}
+
+</script>
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<link rel="stylesheet" href="~/css/public/ruta.css" asp-append-version="true" />

@@ -1,0 +1,119 @@
+﻿@* Pages/Shared/_RutasLayout.cshtml *@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Rutas</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoF2R3c1S2mQiaN3S3ynG02z8m+Z/3p3Z8Z1C3s="
+          crossorigin="anonymous" />
+
+    <style>
+        :root {
+            --verde-oscuro: #0b3d2e;
+            --verde: #166a4d;
+            --verde-claro: #e9f6f1;
+            --acento: #38b27a;
+        }
+
+        .navbar-rutas {
+            background: var(--verde-oscuro);
+        }
+
+            .navbar-rutas .navbar-brand, .navbar-rutas .nav-link {
+                color: #fff !important;
+                font-weight: 600;
+            }
+
+        .card-rutas {
+            border: 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,.08);
+        }
+        /* ALTURA CLARA Y FIJA PARA EVITAR MOSAICOS */
+        #map {
+            width: 100%;
+            height: 75vh;
+            min-height: 520px;
+            border-radius: 12px;
+            background: #e9f6f1;
+        }
+
+        /* Botón “Ubicarme” */
+        .locate-control {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #166a4d;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            cursor: pointer;
+            border: 3px solid #0b3d2e;
+            font-size: 22px;
+        }
+
+            .locate-control:hover {
+                filter: brightness(1.05);
+            }
+
+        .badge-A {
+            background: #2d9cdb;
+        }
+
+        .badge-B {
+            background: #eb5757;
+        }
+        /* FIX Bootstrap vs Leaflet: evita que las teselas se escalen */
+        .leaflet-container img {
+            max-width: none !important;
+        }
+
+        /* (opcional) fondo del contenedor y altura clara */
+        #map {
+            width: 100%;
+            height: 75vh;
+            min-height: 520px;
+        }
+
+        .leaflet-container {
+            background: #e9f6f1;
+        }
+
+    </style>
+
+    @RenderSection("Head", required: false)
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-rutas mb-3">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">Inicio</a>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" asp-page="/Rutas/Index">Ir a destino</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Rutas/Horarios">Horarios</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Rutas/Tarifas">Tarifas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin="anonymous"></script>
+
+    <!-- Cambia a tu puerto real del backend -->
+    <script> window.API_BASE = "https://localhost:7170"; </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

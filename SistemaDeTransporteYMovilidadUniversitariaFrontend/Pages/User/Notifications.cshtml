@@ -1,0 +1,239 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.NotificationsModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Notificaciones"; *@
+@*     Layout = "~/Pages/Shared/_UserLayout.cshtml"; *@
+@* } *@
+
+@* <div class="container-fluid px-4 py-6"> *@
+@*     Header Section *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="d-flex align-items-center justify-content-between"> *@
+@*                 <div> *@
+@*                     <h1 class="h3 mb-1" style="color: #0B8AD9;">Centro de Notificaciones</h1> *@
+@*                     <p class="text-muted mb-0">Mantente informado sobre tus viajes y el sistema</p> *@
+@*                 </div> *@
+@*                 <div class="d-flex gap-2"> *@
+@*                     <button class="btn btn-outline-primary"> *@
+@*                         <i class="fas fa-check-double"></i> Marcar Todas Leídas *@
+@*                     </button> *@
+@*                     <button class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;" data-bs-toggle="modal" data-bs-target="#settingsModal"> *@
+@*                         <i class="fas fa-cog"></i> Configurar *@
+@*                     </button> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Notification Stats *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(11, 138, 217, 0.1);"> *@
+@*                         <i class="fas fa-bell fa-lg" style="color: #0B8AD9;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Total Notificaciones</h6> *@
+@*                     <h4 class="text-primary mb-0">@Model.Notificaciones.Count</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(217, 30, 46, 0.1);"> *@
+@*                         <i class="fas fa-exclamation fa-lg" style="color: #D91E2E;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">No Leídas</h6> *@
+@*                     <h4 class="mb-0" style="color: #D91E2E;">@Model.Notificaciones.Count(n => !n.EsLeida)</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(63, 166, 60, 0.1);"> *@
+@*                         <i class="fas fa-info-circle fa-lg" style="color: #3FA63C;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">Informativas</h6> *@
+@*                     <h4 class="text-success mb-0">@Model.Notificaciones.Count(n => n.TipoNotificacion == "Informativa")</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body text-center"> *@
+@*                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" *@
+@*                          style="width: 60px; height: 60px; background-color: rgba(2, 115, 51, 0.1);"> *@
+@*                         <i class="fas fa-route fa-lg" style="color: #027333;"></i> *@
+@*                     </div> *@
+@*                     <h6 class="card-title">De Rutas</h6> *@
+@*                     <h4 class="mb-0" style="color: #027333;">@Model.Notificaciones.Count(n => n.TipoNotificacion == "Ruta")</h4> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Filter Tabs *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body"> *@
+@*                     <ul class="nav nav-pills justify-content-center" id="notificationTabs" role="tablist"> *@
+@*                         <li class="nav-item" role="presentation"> *@
+@*                             <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#all" type="button"> *@
+@*                                 <i class="fas fa-list me-2"></i>Todas (@Model.Notificaciones.Count) *@
+@*                             </button> *@
+@*                         </li> *@
+@*                         <li class="nav-item" role="presentation"> *@
+@*                             <button class="nav-link" id="unread-tab" data-bs-toggle="pill" data-bs-target="#unread" type="button"> *@
+@*                                 <i class="fas fa-envelope me-2"></i>No Leídas (@Model.Notificaciones.Count(n => !n.EsLeida)) *@
+@*                             </button> *@
+@*                         </li> *@
+@*                         <li class="nav-item" role="presentation"> *@
+@*                             <button class="nav-link" id="routes-tab" data-bs-toggle="pill" data-bs-target="#routes" type="button"> *@
+@*                                 <i class="fas fa-route me-2"></i>Rutas (@Model.Notificaciones.Count(n => n.TipoNotificacion == "Ruta")) *@
+@*                             </button> *@
+@*                         </li> *@
+@*                         <li class="nav-item" role="presentation"> *@
+@*                             <button class="nav-link" id="system-tab" data-bs-toggle="pill" data-bs-target="#system" type="button"> *@
+@*                                 <i class="fas fa-cog me-2"></i>Sistema (@Model.Notificaciones.Count(n => n.TipoNotificacion == "Sistema")) *@
+@*                             </button> *@
+@*                         </li> *@
+@*                     </ul> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Notifications List *@
+@*     <div class="row"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card border-0 shadow-sm"> *@
+@*                 <div class="card-body p-0"> *@
+@*                     <div class="tab-content" id="notificationTabsContent"> *@
+@*                         All Notifications *@
+@*                         <div class="tab-pane fade show active" id="all" role="tabpanel"> *@
+@*                             @await Html.PartialAsync("_NotificationsList", Model.Notificaciones.OrderByDescending(n => n.FechaCreacion)) *@
+@*                         </div> *@
+
+@*                         Unread Notifications *@
+@*                         <div class="tab-pane fade" id="unread" role="tabpanel"> *@
+@*                             @await Html.PartialAsync("_NotificationsList", Model.Notificaciones.Where(n => !n.EsLeida).OrderByDescending(n => n.FechaCreacion)) *@
+@*                         </div> *@
+
+@*                         Route Notifications *@
+@*                         <div class="tab-pane fade" id="routes" role="tabpanel"> *@
+@*                             @await Html.PartialAsync("_NotificationsList", Model.Notificaciones.Where(n => n.TipoNotificacion == "Ruta").OrderByDescending(n => n.FechaCreacion)) *@
+@*                         </div> *@
+
+@*                         System Notifications *@
+@*                         <div class="tab-pane fade" id="system" role="tabpanel"> *@
+@*                             @await Html.PartialAsync("_NotificationsList", Model.Notificaciones.Where(n => n.TipoNotificacion == "Sistema").OrderByDescending(n => n.FechaCreacion)) *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+@*  Notification Settings Modal *@
+@* <div class="modal fade" id="settingsModal" tabindex="-1"> *@
+@*     <div class="modal-dialog modal-lg"> *@
+@*         <div class="modal-content"> *@
+@*             <div class="modal-header"> *@
+@*                 <h5 class="modal-title">Configuración de Notificaciones</h5> *@
+@*                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button> *@
+@*             </div> *@
+@*             <div class="modal-body"> *@
+@*                 <div class="row"> *@
+@*                     <div class="col-md-6"> *@
+@*                         <h6 class="mb-3">Notificaciones por Email</h6> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="emailViajes" checked> *@
+@*                             <label class="form-check-label" for="emailViajes"> *@
+@*                                 Confirmaciones de viaje *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="emailRetrasos" checked> *@
+@*                             <label class="form-check-label" for="emailRetrasos"> *@
+@*                                 Retrasos y cancelaciones *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="emailPromociones"> *@
+@*                             <label class="form-check-label" for="emailPromociones"> *@
+@*                                 Promociones y ofertas *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="emailMantenimiento" checked> *@
+@*                             <label class="form-check-label" for="emailMantenimiento"> *@
+@*                                 Mantenimiento del sistema *@
+@*                             </label> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                     <div class="col-md-6"> *@
+@*                         <h6 class="mb-3">Notificaciones Push</h6> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="pushViajes" checked> *@
+@*                             <label class="form-check-label" for="pushViajes"> *@
+@*                                 Recordatorios de viaje *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="pushLlegada" checked> *@
+@*                             <label class="form-check-label" for="pushLlegada"> *@
+@*                                 Vehículo llegando *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="pushEmergencia" checked> *@
+@*                             <label class="form-check-label" for="pushEmergencia"> *@
+@*                                 Alertas de emergencia *@
+@*                             </label> *@
+@*                         </div> *@
+@*                         <div class="form-check mb-2"> *@
+@*                             <input class="form-check-input" type="checkbox" id="pushNoticias"> *@
+@*                             <label class="form-check-label" for="pushNoticias"> *@
+@*                                 Noticias del sistema *@
+@*                             </label> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <hr> *@
+@*                 <div class="row"> *@
+@*                     <div class="col-12"> *@
+@*                         <h6 class="mb-3">Suscripciones a Rutas</h6> *@
+@*                         <p class="text-muted small">Recibe notificaciones específicas de las rutas que más usas</p> *@
+@*                         @foreach (var suscripcion in Model.SuscripcionesRuta) *@
+@*                         { *@
+@*                             <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded"> *@
+@*                                 <div> *@
+@*                                     <strong>@suscripcion.NombreRuta?</strong> *@
+@*                                     <br><small class="text-muted">Retrasos, cambios de horario, mantenimiento</small> *@
+@*                                 </div> *@
+@*                                 <div class="form-check form-switch"> *@
+@*                                     <input class="form-check-input" type="checkbox" checked> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         } *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*             <div class="modal-footer"> *@
+@*                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button> *@
+@*                 <button type="button" class="btn btn-primary" style="background-color: #0B8AD9; border-color: #0B8AD9;"> *@
+@*                     Guardar Configuración *@
+@*                 </button> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+

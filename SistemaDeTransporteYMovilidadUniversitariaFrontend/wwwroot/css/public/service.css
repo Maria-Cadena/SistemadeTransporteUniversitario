@@ -1,0 +1,44 @@
+﻿
+.hero-section {
+
+    text-align: center;
+    /* Added margin-top to account for fixed navbar */
+    margin-top: 80px;
+    position: relative; /* Esencial para posicionar la imagen */
+    overflow: hidden; /* Oculta cualquier parte de la imagen que se salga */
+}
+
+
+.hero-content {
+    padding: 4rem 2rem;
+    z-index: 10; /* Asegura que el contenido esté sobre la imagen */
+}
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 50%; /* O el ancho que desees para la imagen */
+    background-image: url('/images/image5.png'); /* Reemplaza con la URL de tu imagen */
+    background-size: cover;
+    background-position: center;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 100%);
+    mask-repeat: no-repeat;
+    opacity: 0.3; /* Ajusta la transparencia aquí (0.0 a 1.0) */
+    z-index: 1; /* Coloca la imagen detrás del texto */
+}
+
+/* Opcional: Para el tamaño del contenedor, usa `container-fluid` si lo deseas más ancho */
+.container-fluid {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }

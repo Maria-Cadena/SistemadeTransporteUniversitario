@@ -1,0 +1,255 @@
+﻿@* @page *@
+@* @model SistemaDeTransporteYMovilidadUniversitariaFrontend.Pages.User.ReservationsModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Mis Reservas"; *@
+@*     Layout = "~/Pages/Shared/_UserLayout.cshtml"; *@
+@* } *@
+
+@* <div class="container-fluid px-4"> *@
+@*     Header Section *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="d-flex justify-content-between align-items-center"> *@
+@*                 <div> *@
+@*                     <h2 class="text-primary fw-bold mb-1">🎫 Mis Reservas</h2> *@
+@*                     <p class="text-muted mb-0">Gestiona tus reservas de viaje</p> *@
+@*                 </div> *@
+@*                 <a href="/User/SearchRoutes" class="btn btn-primary"> *@
+@*                     <i class="fas fa-plus"></i> Nueva Reserva *@
+@*                 </a> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Stats Cards *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-primary text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.ReservasActivas</h4> *@
+@*                             <p class="mb-0">Reservas Activas</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-ticket-alt fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-success text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.ReservasCompletadas</h4> *@
+@*                             <p class="mb-0">Completadas</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-check-circle fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-warning text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.ReservasPendientes</h4> *@
+@*                             <p class="mb-0">Pendientes</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-clock fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-3 col-sm-6 mb-3"> *@
+@*             <div class="card bg-danger text-white border-0 h-100"> *@
+@*                 <div class="card-body"> *@
+@*                     <div class="d-flex justify-content-between"> *@
+@*                         <div> *@
+@*                             <h4 class="fw-bold">@Model.ReservasCanceladas</h4> *@
+@*                             <p class="mb-0">Canceladas</p> *@
+@*                         </div> *@
+@*                         <i class="fas fa-times-circle fa-2x opacity-75"></i> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Filters *@
+@*     <div class="row mb-4"> *@
+@*         <div class="col-12"> *@
+@*             <div class="card shadow-sm border-0"> *@
+@*                 <div class="card-body"> *@
+@*                     <form method="get" class="row g-3 align-items-end"> *@
+@*                         <div class="col-md-3"> *@
+@*                             <label class="form-label">Estado</label> *@
+@*                             <select class="form-select" name="estado"> *@
+@*                                 <option value="">Todos los estados</option> *@
+@*                                 <option value="activa">Activas</option> *@
+@*                                 <option value="completada">Completadas</option> *@
+@*                                 <option value="cancelada">Canceladas</option> *@
+@*                                 <option value="pendiente">Pendientes</option> *@
+@*                             </select> *@
+@*                         </div> *@
+@*                         <div class="col-md-3"> *@
+@*                             <label class="form-label">Fecha Desde</label> *@
+@*                             <input type="date" class="form-control" name="fechaDesde"> *@
+@*                         </div> *@
+@*                         <div class="col-md-3"> *@
+@*                             <label class="form-label">Fecha Hasta</label> *@
+@*                             <input type="date" class="form-control" name="fechaHasta"> *@
+@*                         </div> *@
+@*                         <div class="col-md-3"> *@
+@*                             <button type="submit" class="btn btn-primary w-100"> *@
+@*                                 <i class="fas fa-filter"></i> Filtrar *@
+@*                             </button> *@
+@*                         </div> *@
+@*                     </form> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     Reservations List *@
+@*     @if (Model.Reservas?.Any() == true) *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 @foreach (var reserva in Model.Reservas) *@
+@*                 { *@
+@*                     <div class="card mb-3 shadow-sm border-0 reservation-card"> *@
+@*                         <div class="card-body p-4"> *@
+@*                             <div class="row"> *@
+@*                                 <div class="col-md-8"> *@
+@*                                     <div class="d-flex align-items-center mb-2"> *@
+@*                                         <span class="badge bg-primary me-2">#@reserva.Id</span> *@
+@*                                         <h6 class="mb-0 fw-bold">@reserva.Ruta?.Nombre</h6> *@
+@*                                         <span class="badge ms-2 @GetStatusBadgeClass(reserva.Estado)"> *@
+@*                                             @GetStatusText(reserva.Estado) *@
+@*                                         </span> *@
+@*                                     </div> *@
+@*                                     <div class="row text-sm text-muted mb-2"> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-calendar text-primary me-1"></i> *@
+@*                                             <strong>Fecha:</strong> @reserva.FechaReserva.ToString("dd/MM/yyyy") *@
+@*                                         </div> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-clock text-primary me-1"></i> *@
+@*                                             <strong>Hora:</strong> @reserva.HoraReserva.ToString(@"hh\:mm") *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                     <div class="row text-sm text-muted"> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-map-marker-alt text-success me-1"></i> *@
+@*                                             <strong>Origen:</strong> @reserva.ParadaOrigen?.Nombre *@
+@*                                         </div> *@
+@*                                         <div class="col-sm-6"> *@
+@*                                             <i class="fas fa-map-marker-alt text-danger me-1"></i> *@
+@*                                             <strong>Destino:</strong> @reserva.ParadaDestino?.Nombre *@
+@*                                         </div> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                                 <div class="col-md-4 text-md-end"> *@
+@*                                     <div class="mb-2"> *@
+@*                                         <span class="h5 text-primary fw-bold">$@reserva.MontoTotal</span> *@
+@*                                         <br> *@
+@*                                         <small class="text-muted">@reserva.CantidadPasajeros pasajero(s)</small> *@
+@*                                     </div> *@
+@*                                     <div class="d-flex gap-2 justify-content-md-end flex-wrap"> *@
+@*                                         @if (reserva.Estado == "activa") *@
+@*                                         { *@
+@*                                             <button class="btn btn-sm btn-outline-primary" onclick="trackReservation(@reserva.Id)"> *@
+@*                                                 <i class="fas fa-map-marked-alt"></i> Rastrear *@
+@*                                             </button> *@
+@*                                             <button class="btn btn-sm btn-outline-danger" onclick="cancelReservation(@reserva.Id)"> *@
+@*                                                 <i class="fas fa-times"></i> Cancelar *@
+@*                                             </button> *@
+@*                                         } *@
+@*                                         else if (reserva.Estado == "completada") *@
+@*                                         { *@
+@*                                             <a href="/User/RatingsReviews?reservaId=@reserva.Id" class="btn btn-sm btn-outline-warning"> *@
+@*                                                 <i class="fas fa-star"></i> Calificar *@
+@*                                             </a> *@
+@*                                         } *@
+@*                                         <button class="btn btn-sm btn-outline-secondary" onclick="viewDetails(@reserva.Id)"> *@
+@*                                             <i class="fas fa-info-circle"></i> Detalles *@
+@*                                         </button> *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             </div> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                 } *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <div class="row"> *@
+@*             <div class="col-12"> *@
+@*                 <div class="card border-0 bg-light"> *@
+@*                     <div class="card-body text-center py-5"> *@
+@*                         <i class="fas fa-ticket-alt fa-3x text-muted mb-3"></i> *@
+@*                         <h5>No tienes reservas</h5> *@
+@*                         <p class="text-muted">¡Haz tu primera reserva y comienza a viajar!</p> *@
+@*                         <a href="/User/SearchRoutes" class="btn btn-primary"> *@
+@*                             <i class="fas fa-plus"></i> Hacer Reserva *@
+@*                         </a> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     } *@
+@* </div> *@
+
+@* <script> *@
+@*     function trackReservation(reservaId) { *@
+@*         window.location.href = `/User/LiveMap?reservaId=${reservaId}`; *@
+@*     } *@
+
+@*     function cancelReservation(reservaId) { *@
+@*         if (confirm('¿Estás seguro de que deseas cancelar esta reserva?')) { *@
+@*             // Implementar lógica de cancelación *@
+@*             console.log("[v0] Cancelling reservation:", reservaId); *@
+@*         } *@
+@*     } *@
+
+@*     function viewDetails(reservaId) { *@
+@*         // Implementar modal o página de detalles *@
+@*         console.log("[v0] Viewing details for reservation:", reservaId); *@
+@*     } *@
+@* </script> *@
+
+@* <style> *@
+@*     .reservation-card:hover { *@
+@*         transform: translateY(-2px); *@
+@*         transition: transform 0.2s ease; *@
+@*     } *@
+
+@*     @functions { *@
+@*         private string GetStatusBadgeClass(string estado) *@
+@*         { *@
+@*             return estado?.ToLower() switch *@
+@*             { *@
+@*                 "activa" = > "bg-primary", *@
+@*                 "completada" = > "bg-success", *@
+@*                 "cancelada" = > "bg-danger", *@
+@*                 "pendiente" = > "bg-warning", *@
+@*                 _ = > "bg-secondary" *@
+@*             }; *@
+@*         } *@
+@*         private string GetStatusText(string estado) *@
+@*         { *@
+@*             return estado?.ToLower() switch *@
+@*             { *@
+@*                 "activa" = > "Activa", *@
+@*                 "completada" = > "Completada", *@
+@*                 "cancelada" = > "Cancelada", *@
+@*                 "pendiente" = > "Pendiente", *@
+@*                 _ = > "Desconocido" *@
+@*             }; *@
+@*         } *@
+@*     } *@
+@* </style> *@
